@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100 prompts · ia.logix</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe6;--fg:#1f1d1a;--card:#fffdf8;--border:#e2d9c8;--muted:#6f675b;--soft:#ece4d4;
+  --accent:#1e6b5c;--accent-fg:#f4fbf8;--accent-soft:#d8ebe5;--coral:#e0704f;--coral-soft:#fbe9e2;--ok:#2f8f5b;
+  --sans:'Figtree',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.12;letter-spacing:-.01em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+header.top{display:flex;align-items:center;gap:10px;padding:16px 0}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:17px}
+.top b{font-family:var(--serif);font-size:19px;display:block;line-height:1}
+.top small{color:var(--muted);font-size:12px}
+.hero{margin:6px 0 18px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:700}
+.hero h1{font-size:clamp(28px,4vw,42px);margin-top:4px}
+.hero p{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.sec{margin-bottom:16px}
+.sec h2{font-size:20px}
+.sec>p{margin:4px 0 14px;color:var(--muted);font-size:14.5px}
+
+/* profiles */
+.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prof{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--border);background:#fff;border-radius:14px;padding:12px 14px;min-height:64px}
+.prof .ic{font-size:24px;flex:none}
+.prof b{display:block;font-size:15.5px}
+.prof small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.prof.on{border-color:var(--accent);background:var(--accent-soft)}
+
+/* how-to videos */
+.howhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.vtab{border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.vtab.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.toggle{border:1px solid var(--border);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;min-height:40px}
+.howbody{max-width:760px}
+
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.fields input{border:1px solid var(--border);background:#fff;border-radius:10px;padding:11px 12px;min-height:46px;font-weight:400}
+.fields input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,107,92,.15)}
+.saved{font-size:13px;color:var(--ok);font-weight:600;margin-top:10px;min-height:20px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 12px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;border:1px solid var(--border);background:var(--card);border-radius:12px;padding:12px 14px 12px 40px;min-height:48px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-bottom:16px}
+.cat{flex:none;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:42px;display:flex;gap:7px;align-items:center}
+.cat.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.cat .n{font-size:12px;opacity:.6;font-weight:500}
+.count{color:var(--muted);font-size:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;gap:10px}
+.pc .hd{display:flex;align-items:flex-start;gap:10px}
+.pc .no{flex:none;font-weight:700;font-size:12px;color:var(--muted);background:var(--soft);border-radius:8px;padding:3px 8px;margin-top:2px}
+.pc h3{font-size:17px;flex:1}
+.star{border:0;background:transparent;width:40px;height:40px;border-radius:10px;margin:-8px -8px 0 0;display:grid;place-items:center;flex:none}
+.star:hover{background:var(--soft)}
+.pc .tag{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:3px 9px;align-self:flex-start}
+.txt{font-size:15px;line-height:1.55;white-space:pre-wrap}
+.v{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:5px;padding:0 4px}
+.v.empty{background:var(--coral-soft);color:#a3462a}
+.gap{background:var(--coral-soft);color:#a3462a;font-weight:700;border-radius:5px;padding:0 4px}
+.pc .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+.how{border:0;background:transparent;color:var(--accent);font-weight:700;font-size:13.5px;padding:8px 4px;min-height:40px}
+.copy{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--accent);color:var(--accent-fg);font-weight:700;padding:10px 16px;border-radius:10px;min-height:44px}
+.copy.ok{background:var(--ok)}
+.empty-state{text-align:center;color:var(--muted);padding:40px 16px}
+.disc{font-size:12px;color:var(--muted);text-align:center;margin-top:30px}
+
+/* ---------- player ---------- */
+.player{background:#1b1a18;border-radius:16px;padding:8px;box-shadow:0 18px 40px -22px rgba(30,25,15,.45)}
+.screen{position:relative;border-radius:10px;overflow:hidden}
+.frame{position:relative;aspect-ratio:16/10;container-type:inline-size;background:#faf8f3;color:#2a2722;font-size:1.4cqw;line-height:1.3;user-select:none}
+.scene{position:absolute;inset:0}
+.a{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
+.cursor{position:absolute;width:2.4cqw;height:2.4cqw;pointer-events:none;z-index:30;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.35))}
+.ripple{position:absolute;width:4.5cqw;height:4.5cqw;margin:-2.25cqw 0 0 -2.25cqw;border-radius:50%;background:rgba(224,112,79,.35);border:.25cqw solid rgba(224,112,79,.9);z-index:29;pointer-events:none;opacity:0}
+.cap{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);max-width:88%;background:rgba(20,18,15,.86);color:#fff;font-weight:600;font-size:clamp(12px,2.25cqw,22px);line-height:1.3;padding:.6em 1em;border-radius:.6em;text-align:center;z-index:40}
+.cap:empty{opacity:0}
+.big{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,18,15,.28);z-index:50;border:0;width:100%}
+.big span{width:clamp(56px,10cqw,96px);height:clamp(56px,10cqw,96px);border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.big svg{width:40%;height:40%;margin-left:8%}
+.endov{position:absolute;inset:0;z-index:50;background:rgba(20,18,15,.72);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:16px}
+.endov.show{display:flex}
+.endov b{font-family:var(--serif);font-size:clamp(18px,3cqw,30px)}
+.endov button{border:0;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px}
+.ctrl{display:flex;align-items:center;gap:8px;padding:8px 4px 2px;color:#eee}
+.ctrl button{background:transparent;border:0;color:#eee;min-width:40px;min-height:40px;border-radius:8px;display:grid;place-items:center}
+.ctrl button:hover{background:rgba(255,255,255,.08)}
+.ctrl input[type=range]{flex:1;accent-color:var(--coral);min-width:60px}
+.ctrl .tm{font-variant-numeric:tabular-nums;font-size:13px;opacity:.8;text-align:right}
+.ctrl .sp{font-size:13px;font-weight:700;width:44px}
+.player:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.player:fullscreen .screen{max-width:min(100%,160vh);margin:0 auto;width:100%}
+
+/* mock inside the video */
+.sb{background:#f0ece3;border-right:.1cqw solid #e2dccf;display:block}
+.sbi{justify-content:flex-start;padding:0 .9cqw;border-radius:.7cqw;color:#4a453d;font-size:1.3cqw;font-weight:500}
+.sblogo{justify-content:flex-start;padding-left:.9cqw;font-weight:700;font-size:1.5cqw;gap:.5cqw}
+.sblogo i{font-style:normal;color:var(--coral);font-size:1.8cqw}
+.mprof{justify-content:flex-start;gap:.7cqw;padding-left:.7cqw;font-size:1.25cqw;font-weight:600}
+.mprof i{font-style:normal;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.1cqw}
+.hello{font-family:var(--serif);font-size:3cqw;font-weight:600}
+.hello i{font-style:normal;color:var(--coral);margin-right:.8cqw}
+.inbox{background:#fff;border:.12cqw solid #dcd5c6;border-radius:1.4cqw;box-shadow:0 .4cqw 1.4cqw rgba(60,50,30,.08)}
+.inbox.on{border-color:#b9ae98}
+.intext{justify-content:flex-start;align-items:flex-end;text-align:left;font-size:1.3cqw;overflow:hidden}
+.intext .ph{color:#a39b8d}
+.intext .gp{background:var(--coral-soft);color:#a3462a;font-weight:700;border-radius:.3cqw}
+.caret{display:inline-block;width:.12cqw;height:1.5cqw;background:#2a2722;vertical-align:middle;margin-left:.1cqw;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bplus{border:.12cqw solid #dcd5c6;border-radius:.8cqw;font-size:1.8cqw;color:#6f675b;background:#fff}
+.bsend{border-radius:.8cqw;background:var(--coral);color:#fff;font-size:1.6cqw;font-weight:700}
+.bsend.off{background:#e8c9bd}
+.msgs{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:1.3cqw;overflow:hidden}
+.mu{align-self:flex-end;max-width:78%;background:#ebe4d6;padding:.9cqw 1.2cqw;border-radius:1.2cqw;font-size:1.25cqw;white-space:pre-wrap;text-align:left}
+.ma{align-self:flex-start;max-width:92%;display:flex;gap:1cqw;font-size:1.25cqw;white-space:pre-wrap;text-align:left}
+.ma>i{font-style:normal;color:var(--coral);font-size:1.9cqw;line-height:1}
+.panel{display:block;background:#fff;border-left:.12cqw solid #e2dccf}
+.phead{justify-content:flex-start;font-weight:700;font-size:1.35cqw;padding-left:1.5cqw;border-bottom:.12cqw solid #eee6d8}
+.pdl{font-size:1.7cqw;border-radius:.6cqw;color:#4a453d}
+.pdl.on{background:#f1ebdf}
+.dlm{background:#fff;border:.12cqw solid #dcd5c6;border-radius:1cqw;box-shadow:0 .8cqw 2cqw rgba(60,50,30,.15)}
+.dli{justify-content:flex-start;padding-left:1cqw;border-radius:.6cqw;font-size:1.2cqw;font-weight:600}
+.dli.on{background:#f1ebdf}
+.ptab{display:block;padding:0 1.6cqw}
+.ptab table{width:100%;border-collapse:collapse;font-size:1.2cqw;text-align:left}
+.ptab th{font-size:1.05cqw;color:#8b8274;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.9cqw .4cqw;border-bottom:.15cqw solid #e2dccf}
+.ptab td{padding:.9cqw .4cqw;border-bottom:.1cqw solid #f0ebe1}
+.toast{background:#1f1d1a;color:#fff;border-radius:1cqw;font-weight:600;font-size:1.25cqw;box-shadow:0 .8cqw 2cqw rgba(0,0,0,.2);z-index:20}
+/* mock of this app */
+.pa{background:#f4efe6;display:block}
+.pah{justify-content:flex-start;gap:1cqw;font-family:var(--serif);font-weight:700;font-size:2.6cqw}
+.pah i{font-style:normal;width:3.4cqw;height:3.4cqw;border-radius:.8cqw;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.4cqw}
+.palab{justify-content:flex-start;font-weight:700;font-size:1.2cqw}
+.pafield{justify-content:flex-start;padding:0 1.2cqw;background:#fff;border:.12cqw solid #dcd5c6;border-radius:.9cqw;font-size:1.3cqw}
+.pafield.on{border-color:var(--accent);box-shadow:0 0 0 .3cqw rgba(30,107,92,.15)}
+.pafield .ph{color:#a39b8d}
+.pacard{display:block;background:#fffdf8;border:.12cqw solid #e2d9c8;border-radius:1.4cqw}
+.patitle{justify-content:flex-start;font-family:var(--serif);font-weight:700;font-size:1.8cqw}
+.patxt{justify-content:flex-start;align-items:flex-start;text-align:left;font-size:1.4cqw;line-height:1.55}
+.patxt .vv{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:.3cqw;padding:0 .3cqw}
+.patxt .ve{background:var(--coral-soft);color:#a3462a;font-weight:700;border-radius:.3cqw;padding:0 .3cqw}
+.pacopy{background:var(--accent);color:#fff;border-radius:.9cqw;font-weight:700;font-size:1.35cqw}
+.pacopy.ok{background:var(--ok)}
+
+@media (max-width:860px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.profiles{grid-template-columns:1fr}}
+@media (max-width:480px){.fields{grid-template-columns:1fr}.top small{display:none}.player{padding:5px}.ctrl{gap:2px}}
+
+/* ===== ia.logix skin: aesthetic + movimiento ===== */
+:root{
+  --bg:#faf6f1;--fg:#1c1a22;--card:rgba(255,255,255,.74);--border:rgba(28,26,34,.09);--muted:#6c6878;--soft:#f0ebf7;
+  --accent:#6c4cf1;--accent-fg:#fff;--accent-soft:#ece6ff;--coral:#ff7b5c;--coral-soft:#ffe8e0;--ok:#1fa37a;
+  --serif:'Bricolage Grotesque','Figtree',system-ui,sans-serif;
+  --grad:linear-gradient(120deg,#6c4cf1 0%,#b45cf0 45%,#ff7b5c 100%);
+  --sv:0;
+}
+html{background:var(--bg)}body{background:transparent!important}
+.steps{top:84px}
+body{overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.025em}
+.hero h1,.stephead h1,.final h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;padding-bottom:.06em}
+.eyebrow{color:var(--accent)}
+.logo{background:var(--grad);box-shadow:0 8px 20px -8px rgba(108,76,241,.6)}
+header.top{position:sticky;top:0;z-index:60;background:rgba(250,246,241,.62);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);margin:0 -16px;padding-left:16px;padding-right:16px;transition:padding .25s,box-shadow .25s}
+header.top.shrink{padding-top:9px;padding-bottom:9px;box-shadow:0 10px 30px -22px rgba(28,26,34,.5)}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -28px rgba(60,40,120,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px}
+.copy,.btn.pri,.cat.on,.vtab.on{background:var(--grad);border-color:transparent;color:#fff}
+.copy.ok,.btn.okd{background:var(--ok)}
+.copy,.btn,.cat,.vtab,.prof,.toggle,.star,.how,.sbtn{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
+.copy:hover,.btn:hover,.cat:hover,.vtab:hover,.prof:hover,.toggle:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(108,76,241,.55)}
+.copy:active,.btn:active,.cat:active,.vtab:active,.prof:active{transform:scale(.96)}
+.prof.on{background:var(--accent-soft);border-color:var(--accent)}
+.sbtn.on{background:rgba(255,255,255,.85);box-shadow:0 10px 26px -18px rgba(60,40,120,.45)}
+.sbtn.on .num{background:var(--grad)}
+.v{background:var(--accent-soft);color:var(--accent)}
+.pc .tag{background:var(--accent-soft);color:var(--accent)}
+.bar i,#progbar{background:var(--grad)}
+.player{background:linear-gradient(160deg,#211d2e,#15131c);border-radius:24px;box-shadow:0 30px 60px -30px rgba(60,40,120,.6)}
+.big span{background:var(--grad)}
+.tip{background:var(--coral-soft);border-color:#ffd2c4}
+.prompt{background:#1c1a22}
+/* fondo con manchas que se mueven al hacer scroll */
+.blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.blob.b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:#d9ccff}
+.blob.b2{width:40vmax;height:40vmax;right:-14vmax;top:18vh;background:#ffd3c4}
+.blob.b3{width:36vmax;height:36vmax;left:22vw;top:70vh;background:#c9f0e2}
+/* aparecer al hacer scroll */
+.rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* botones que se mueven con la velocidad del scroll */
+.copy,.cat,.vtab,.btn,.prof,.toggle{translate:0 calc(var(--sv) * 1px)}
+.sbtn .num,.pc .no{display:inline-grid;transition:rotate .4s;rotate:calc(var(--sv) * 1deg)}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .copy,.cat,.vtab,.btn,.prof,.toggle{translate:none}
+  .sbtn .num,.pc .no{rotate:none}
+  .blob{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="logo">ia</div><div><b>ia.logix</b><small>Bono · Claude paso a paso</small></div></header>
+  <section class="hero">
+    <div class="eyebrow">Bono 1</div>
+    <h1 id="htitle">100 prompts para tu negocio</h1>
+    <p>Completa tus datos una sola vez y todos los prompts se arman solos con tu trabajo. Copia, pega en Claude y listo.</p>
+  </section>
+
+  <section class="card sec">
+    <h2>¿Cómo trabajas?</h2>
+    <p>Elige tu perfil: cambian los datos y los prompts.</p>
+    <div class="profiles" id="profiles"></div>
+  </section>
+
+  <section class="card sec" id="howsec">
+    <div class="howhead"><div><h2>¿Cómo se usa?</h2><p style="margin:4px 0 0;color:var(--muted);font-size:14.5px">Mira el video del paso que necesitas.</p></div>
+      <button class="toggle" id="howtog">Ocultar videos</button></div>
+    <div id="howbody">
+      <div class="vtabs" id="vtabs"></div>
+      <div class="howbody" id="vid"></div>
+    </div>
+  </section>
+
+  <section class="card sec">
+    <h2>Tus datos</h2>
+    <p>Se guardan en este dispositivo. Puedes cambiarlos cuando quieras.</p>
+    <div class="fields" id="fields"></div>
+    <div class="saved" id="saved"></div>
+  </section>
+
+  <div class="tools">
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6f675b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar una palabra…" aria-label="Buscar prompts"></div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <p class="disc">Guía independiente. No está afiliada a Anthropic.</p>
+</div>
+
+<script>
+/* ================= PERFILES Y PROMPTS ================= */
+const PROFILES={
+ventas:{icon:'🛍️',label:'Vendo productos',sub:'Tienda o emprendimiento',title:'100 prompts para tu negocio',
+  fields:[['negocio','¿Qué vendes?','Ej.: velas aromáticas','qué vendes'],['cliente','¿A quién le vendes?','Ej.: mujeres de 25 a 45 años','a quién le vendes'],['producto','Tu producto estrella','Ej.: la vela de lavanda','tu producto'],['red','Tu red principal','Ej.: Instagram','tu red']],
+  cats:[['ventas','💰 Ventas'],['redes','📱 Redes'],['clientes','💬 Atención a clientes'],['ideas','💡 Ideas de productos'],['orden','🗂️ Organización']],
+  P:[
+['ventas','Descripción que vende','Escribe la descripción de {producto} para mi tienda. Vendo {negocio} a {cliente}. Usa 3 beneficios concretos, un párrafo corto y termina con una invitación a comprar.'],
+['ventas','Cuando dicen "es caro"','Mis clientes ({cliente}) a veces no compran {producto} porque dicen que es caro. Dame 5 respuestas cortas y amables para esa objeción, sin bajar el precio.'],
+['ventas','Promo para una fecha especial','Ármame una promoción de {producto} para la próxima fecha especial. Dame 3 opciones (descuento, regalo y combo), cada una con el texto para anunciarla.'],
+['ventas','Seguimiento sin presionar','Una clienta preguntó por {producto} hace 3 días y no compró. Escríbeme 3 mensajes de seguimiento para WhatsApp, cortos y sin presionar.'],
+['redes','Calendario de la semana','Arma un calendario de 7 publicaciones para {red} de mi negocio de {negocio}. Para cada día: la idea, el formato (reel, carrusel o historia) y el gancho de la primera línea.'],
+['redes','Guion de reel sin voz','Escribe el guion de un reel de 20 segundos sobre {producto}: qué se ve en cada toma y el texto en pantalla. Sin voz, solo texto.'],
+['redes','Idea → carrusel','Convierte esta idea en un carrusel de 6 diapositivas para {red}: ___. Una frase corta por diapositiva y la última con una invitación a escribirme.'],
+['redes','Historias que hacen participar','Dame 10 ideas de historias interactivas (encuestas, preguntas, quiz) para que {cliente} participe y conozca {producto}.'],
+['clientes','Preguntas frecuentes','Escribe las 10 preguntas que haría {cliente} sobre {producto}, con respuestas cortas y claras para poner en mi tienda.'],
+['clientes','Responder un reclamo','Una clienta está molesta porque ___. Escríbeme una respuesta que pida disculpas, explique qué vamos a hacer y la deje tranquila. Tono cálido.'],
+['clientes','Bienvenida de WhatsApp','Escribe el mensaje automático de bienvenida para el WhatsApp de mi negocio de {negocio}: saludo, horario de atención y cómo hacer un pedido.'],
+['clientes','Pedir una reseña','Escribe un mensaje para pedirle a una clienta que deje una reseña después de comprar {producto}. Corto, agradecido y que no suene a pedido.'],
+['ideas','10 productos nuevos','Dame 10 ideas de productos nuevos que podría vender a {cliente}, partiendo de lo que ya vendo: {negocio}. Ordénalas de la más fácil a la más difícil de hacer.'],
+['ideas','Combos con nombre','Propón 3 combos con {producto} y otros productos que combinen bien, cada uno con un nombre atractivo y un precio sugerido.'],
+['ideas','¿Lo comprarían?','Tengo esta idea de producto: ___. Hazme 7 preguntas para saber si {cliente} lo compraría, antes de invertir plata en hacerlo.'],
+['ideas','Nombres que se recuerdan','Dame 15 nombres para un producto nuevo de mi negocio de {negocio}: ___. Que sean cortos, fáciles de recordar y que no suenen genéricos.'],
+['orden','Plan de la semana','Tengo estas tareas pendientes: ___. Ordénalas por importancia y ármame un plan de lunes a viernes, con un máximo de 3 tareas por día.'],
+['orden','Mail a un proveedor','Escribe un mail a mi proveedor para ___. Tono amable y profesional, máximo 5 líneas.'],
+['orden','Resumir y saber qué hacer','Resume este texto en 5 puntos y dime qué tengo que hacer yo, en orden: ___'],
+['orden','Calcular el precio','Ayúdame a calcular el precio de {producto}. Mis costos son: ___. Dame el precio final con 50%, 60% y 70% de ganancia, en una tabla.'],
+/* ---- Ventas ---- */
+['ventas','Títulos que frenan el scroll','Dame 10 títulos para vender {producto} a {cliente}. Cortos, que despierten curiosidad y sin prometer cosas que no puedo cumplir.'],
+['ventas','Página de venta en 1 minuto','Escribe el texto de una página de venta para {producto}: título, para quién es, 3 beneficios, qué incluye, preguntas frecuentes y botón de compra. Tono cercano.'],
+['ventas','El antes y el después','Describe cómo es el día de {cliente} antes y después de tener {producto}. Úsalo para un texto de venta corto, sin exagerar.'],
+['ventas','Garantía que da confianza','Escribe una garantía clara para {producto} que le quite el miedo a comprar a {cliente}. Máximo 3 líneas.'],
+['ventas','Volver a clientas de antes','Escribe un mensaje para clientas que me compraron hace más de 2 meses y no volvieron. Quiero ofrecerles {producto} con un detalle especial. Corto y personal.'],
+['ventas','Un precio que se entiende','El precio de {producto} es ___. Dame 3 formas de presentarlo para que se vea como una buena inversión, sin sonar a vendedora.'],
+['ventas','Venta por WhatsApp paso a paso','Escribe una conversación de venta por WhatsApp para {producto}, desde que la clienta pregunta el precio hasta que paga. Natural y sin presionar.'],
+['ventas','Testimonios bien usados','Te paso estos comentarios de clientas: ___. Elige los 3 mejores y conviértelos en testimonios cortos para mi página, sin cambiar lo que dijeron.'],
+['ventas','¿Por qué comprarme a mí?','Dame 5 razones por las que {cliente} debería comprarme {producto} a mí y no a la competencia. Mi diferencia es: ___.'],
+['ventas','Vender como regalo','Escribe un texto para vender {producto} como regalo: para quién es ideal, en qué ocasión y por qué le va a encantar.'],
+['ventas','Urgencia honesta','Necesito vender más {producto} esta semana. Dame 5 razones reales y honestas para comprar ahora y no después, sin inventar escasez.'],
+['ventas','Ofrecer algo más','Cuando alguien compra {producto}, ¿qué otro producto de mi negocio de {negocio} le podría ofrecer? Dame 3 ideas y el mensaje para ofrecer cada una.'],
+['ventas','Mail de lanzamiento','Escribe un mail para anunciar {producto} a mis clientas: asunto, texto corto y botón. Que den ganas de abrirlo.'],
+['ventas','Cuando dicen "lo pienso"','Cuando una clienta me dice "lo voy a pensar" sobre {producto}, ¿qué le respondo? Dame 4 opciones amables que la ayuden a decidir.'],
+['ventas','Ficha para marketplace','Escribe la ficha de {producto} para un marketplace: un título con las palabras que la gente busca, 5 viñetas y una descripción.'],
+['ventas','Mejorar mi texto de venta','Revisa este texto de venta y dime qué cambiarías para que {cliente} compre más. Después dame la versión mejorada: ___'],
+/* ---- Redes ---- */
+['redes','Una bio que explica todo','Escribe 5 opciones de biografía para mi {red}. Vendo {negocio} a {cliente}. Máximo 150 caracteres, con una invitación a escribirme.'],
+['redes','30 ideas de contenido','Dame 30 ideas de publicaciones para {red} sobre {negocio}, divididas en 4 grupos: enseñar, entretener, mostrar el detrás de escena y vender.'],
+['redes','Texto para una foto','Escribe el texto para una publicación de {red} con una foto de {producto}: un gancho en la primera línea, 3 líneas de texto y una pregunta al final.'],
+['redes','Hashtags que sirven','Dame 15 hashtags para publicaciones sobre {producto} en {red}: 5 grandes, 5 medianos y 5 de nicho.'],
+['redes','Detrás de escena sin mostrar la cara','Dame 8 ideas para mostrar el detrás de escena de mi negocio de {negocio} en historias, sin necesidad de mostrar mi cara.'],
+['redes','Una tendencia a mi manera','Adapta esta tendencia de reels a mi negocio de {negocio}: ___. Dame 3 versiones, con qué se ve y el texto en pantalla.'],
+['redes','Lo que me preguntan, en publicaciones','Convierte estas preguntas que me hacen las clientas en 5 publicaciones para {red}: ___'],
+['redes','Responder comentarios','Escribe 10 respuestas cortas y cálidas para los comentarios típicos en mis publicaciones de {producto}: precio, envíos, "me encanta" y "¿lo tienes en otro color?".'],
+['redes','Publicación fijada','Escribe el texto de una publicación fijada en mi {red} que explique quién soy, qué vendo y cómo comprar. Corto y claro.'],
+['redes','Un mes con temas','Arma un mes de contenido para {red} con un tema por semana, pensado para {cliente}: 3 publicaciones por semana y una idea de en vivo.'],
+['redes','Proponer una colaboración','Quiero colaborar con otra cuenta de {red} que le hable a {cliente}. Dame 5 ideas de colaboración y el mensaje para proponérsela.'],
+['redes','Un sorteo bien hecho','Ármame un sorteo para {red} con {producto} de premio: mecánica simple, reglas claras y el texto de la publicación.'],
+['redes','Reciclar lo que funcionó','Esta publicación me funcionó muy bien: ___. Conviértela en un reel, un carrusel y 3 historias.'],
+['redes','Temas para un en vivo','Dame 5 temas para hacer un en vivo en {red} que le interesen a {cliente}, con una estructura de 20 minutos para cada uno.'],
+['redes','Leer mis estadísticas','Estas son las estadísticas de mis últimas publicaciones: ___. Dime qué tipo de contenido funciona mejor y qué debería publicar más.'],
+['redes','Un comentario negativo','Me dejaron este comentario negativo en {red}: ___. Escríbeme 2 respuestas públicas, tranquilas y profesionales.'],
+/* ---- Atención a clientes ---- */
+['clientes','Gracias por tu compra','Escribe el mensaje que le mando a una clienta después de que compra {producto}: gracias, qué sigue y cómo contactarme. Cálido y corto.'],
+['clientes','Avisar una demora','Un pedido de {producto} se va a demorar ___ días. Escribe un mensaje para avisarle a la clienta antes de que pregunte, con una disculpa y una solución.'],
+['clientes','Cambios y devoluciones','Escribe una política de cambios y devoluciones simple para mi negocio de {negocio}, en lenguaje claro y sin letra chica.'],
+['clientes','Respuestas rápidas','Escribe 10 respuestas rápidas para el WhatsApp de mi negocio: precio, envíos, formas de pago, horarios, stock y demoras.'],
+['clientes','Clienta indecisa','Una clienta no sabe cuál elegir entre ___. Escríbeme una respuesta que la ayude a decidir según lo que necesita, con preguntas cortas.'],
+['clientes','Decir que no con amabilidad','Una clienta me pide ___ y no lo puedo hacer. Escríbeme una respuesta amable que diga que no y le ofrezca otra opción.'],
+['clientes','Fuera de horario','Escribe el mensaje automático para cuando me escriben fuera de horario: que la clienta sepa cuándo le respondo y no pierda las ganas de comprar.'],
+['clientes','¿Qué te pareció?','Escribe una encuesta de 5 preguntas para saber qué les pareció {producto} a mis clientas. Fácil de responder desde el celular.'],
+['clientes','Me piden descuento','Una clienta me pide descuento en {producto}. Dame 3 respuestas amables: una que dice que no, una con un regalo en lugar del descuento y una con una condición.'],
+['clientes','Feliz cumpleaños','Escribe un mensaje de cumpleaños para mis clientas, con un regalo especial de mi negocio de {negocio}. Que no suene a publicidad.'],
+['clientes','Instrucciones de uso','Escribe las instrucciones de uso y cuidado de {producto} en 5 pasos simples, para mandar con cada pedido.'],
+['clientes','El pago no llegó','Una clienta dice que pagó, pero el pago no me llegó. Escríbeme un mensaje amable para pedirle el comprobante sin que se sienta acusada.'],
+['clientes','Recuperar a una clienta','Esta clienta tuvo una mala experiencia: ___. Escribe un mensaje para recuperarla, con una disculpa sincera y algo concreto para compensarla.'],
+['clientes','Clientas fieles','Diseña un programa simple de clientas fieles para mi negocio de {negocio}: cómo se suman puntos, qué premios hay y el texto para anunciarlo.'],
+['clientes','El tono de mi marca','Analiza estos mensajes que les mando a mis clientas: ___. Dime cómo es mi tono y escribe 5 reglas para que todos los mensajes suenen igual.'],
+['clientes','Pedido sin terminar','Una clienta empezó un pedido de {producto} y no lo terminó. Escríbeme un mensaje corto para retomar la conversación, natural y sin presionar.'],
+/* ---- Ideas de productos ---- */
+['ideas','Productos digitales','Dame 5 ideas de productos digitales (guías, plantillas o cursos cortos) que podría vender a {cliente} desde mi negocio de {negocio}.'],
+['ideas','Versión más económica','Dame 3 ideas para hacer una versión más económica de {producto} para quienes hoy no la pueden pagar, sin bajar la calidad de la original.'],
+['ideas','Versión premium','Dame 3 ideas para hacer una versión premium de {producto} que justifique un precio más alto.'],
+['ideas','Productos de temporada','Dame 5 ideas de productos de temporada para mi negocio de {negocio}, para las próximas fechas especiales del año.'],
+['ideas','Lo que me piden sin decirlo','Estos son comentarios y preguntas de mis clientas: ___. ¿Qué producto nuevo me están pidiendo sin decirlo?'],
+['ideas','Suscripción mensual','¿Podría vender {producto} como suscripción mensual? Dame 2 formas de armarla, qué incluye cada mes y el precio sugerido.'],
+['ideas','Mirar a la competencia','Esta es la oferta de mi competencia: ___. Dime qué hacen bien, qué les falta y cómo me puedo diferenciar.'],
+['ideas','Packs de regalo','Diseña 3 packs de regalo con productos de {negocio}: para quién es cada uno, qué incluye, cómo presentarlo y precio sugerido.'],
+['ideas','Talleres y clases','Dame 5 ideas de talleres o clases que podría dar sobre {negocio} para {cliente}, con duración y precio sugerido.'],
+['ideas','Nombre para una línea nueva','Voy a lanzar una línea nueva de ___. Dame 10 nombres para la línea y una frase corta para presentarla.'],
+['ideas','Lanzar en 4 semanas','Arma un plan de 4 semanas para lanzar este producto nuevo: ___. Qué hacer cada semana, desde la idea hasta la primera venta.'],
+['ideas','Un empaque para la foto','Dame 7 ideas de empaque para {producto} que hagan que {cliente} quiera sacarle una foto y compartirla.'],
+['ideas','Otro público','¿A qué otro público, además de {cliente}, le podría vender {producto}? Dame 5 opciones y cómo cambiaría el mensaje para cada una.'],
+['ideas','Mejorar lo que ya vendo','Estas son las quejas o sugerencias sobre {producto}: ___. Dame 5 mejoras concretas, de la más barata a la más cara.'],
+['ideas','De idea a oferta completa','Convierte esta idea en una oferta completa: ___. Dame el nombre, para quién es, qué incluye, 3 bonos y el precio sugerido.'],
+['ideas','Lluvia de ideas sin filtro','Dame 20 ideas, sin filtro, para hacer crecer mi negocio de {negocio}. Después marca las 3 más fáciles de probar esta semana.'],
+/* ---- Organización ---- */
+['orden','Mi día en bloques','Trabajo ___ horas por día y tengo que atender clientas, crear contenido y preparar pedidos. Ármame bloques de tiempo realistas para mi día.'],
+['orden','Lista de compras','Hazme una lista de compras para producir ___ unidades de {producto}, con cantidades. Mis insumos son: ___.'],
+['orden','Planilla de ventas','Diseña una planilla simple para anotar mis ventas: qué columnas poner y qué fórmulas usar para saber cuánto gané cada mes.'],
+['orden','Metas del mes','Quiero vender ___ este mes. Divide esa meta en metas semanales y diarias, con acciones concretas para cada semana.'],
+['orden','Ordenar ideas sueltas','Te paso la transcripción de un audio mío con ideas sueltas: ___. Ordénala en una lista de ideas y otra de tareas.'],
+['orden','Un mail difícil','Recibí este mail: ___. Escríbeme una respuesta clara y amable que diga: ___.'],
+['orden','Presupuesto prolijo','Escribe un presupuesto para ___ con estos datos: ___. Prolijo, con validez de 7 días y formas de pago.'],
+['orden','Checklist de envíos','Hazme un checklist para preparar y enviar un pedido de {producto}, para no olvidarme de nada.'],
+['orden','Decidir entre dos opciones','Estoy decidiendo entre ___ y ___. Hazme una tabla con ventajas, desventajas y costos de cada una, y dime qué preguntas me faltan hacerme.'],
+['orden','Un acuerdo simple','Escribe un acuerdo simple entre mi negocio y ___ para ___, en lenguaje claro. Después lo voy a revisar con un profesional.'],
+['orden','Mis números del mes','Estos son mis gastos e ingresos del mes: ___. Ordénalos por categoría y dime en qué estoy gastando de más.'],
+['orden','Preparar una reunión','Tengo una reunión con ___ sobre ___. Prepárame 5 puntos a tratar y 3 preguntas para hacer.'],
+['orden','Delegar una tarea','Quiero que otra persona haga ___ en mi negocio. Escribe instrucciones paso a paso para que lo haga bien sin tener que preguntarme todo.'],
+['orden','Revisar ortografía','Revisa la ortografía y la claridad de este texto sin cambiar mi forma de hablar, y marca qué cambiaste: ___'],
+['orden','Rutina semanal','Ármame una rutina semanal fija para mi negocio de {negocio}: qué hago cada día para vender, crear contenido y administrar.'],
+['orden','Cierre del mes','Hazme 10 preguntas para revisar cómo me fue este mes en el negocio y qué cambiar el mes que viene.']
+  ]},
+servicios:{icon:'🤝',label:'Tengo clientes',sub:'Coach, terapeuta, profesional',title:'100 prompts para tu trabajo con clientes',
+  fields:[['profesion','¿A qué te dedicas?','Ej.: nutricionista','tu profesión'],['cliente','¿Quiénes son tus clientes?','Ej.: mujeres que quieren comer mejor','tus clientes'],['servicio','Tu servicio principal','Ej.: el plan de 8 semanas','tu servicio'],['red','Tu red principal','Ej.: Instagram','tu red']],
+  cats:[['captar','🤝 Conseguir clientes'],['sesiones','🗓️ Tu trabajo con clientes'],['mensajes','💬 Mensajes y seguimiento'],['marca','✨ Marca personal'],['orden','🗂️ Organización']],
+  P:[
+['captar','Presentarte en 30 segundos','Soy {profesion} y trabajo con {cliente}. Escríbeme 3 formas de presentarme en 30 segundos, para una reunión o un evento, sin sonar a vendedora.'],
+['captar','Página de tu servicio','Escribe el texto para la página de {servicio}: para quién es, qué problema resuelve, cómo trabajo, qué incluye y cómo reservar.'],
+['captar','Pedir recomendaciones','Escribe un mensaje para pedirles a mis clientes actuales que me recomienden con otras personas, sin incomodarlos.'],
+['captar','Una primera consulta que convierte','Arma la estructura de una primera consulta gratuita de 20 minutos para {servicio}, que ayude de verdad a la persona y termine con una propuesta clara.'],
+['sesiones','Plan para un cliente nuevo','Tengo un cliente nuevo con esta situación: ___. Como {profesion}, ayúdame a armar un plan de trabajo de 4 semanas para {servicio}.'],
+['sesiones','Notas de sesión ordenadas','Ordena estas notas de una sesión con un cliente en tres partes: qué trabajamos, qué acordamos y próximos pasos: ___'],
+['sesiones','Material para entre sesiones','Crea una guía de una página para que mis clientes de {servicio} practiquen entre sesiones lo que trabajamos sobre ___.'],
+['sesiones','Cuestionario de inicio','Escribe un cuestionario de 10 preguntas para que un cliente nuevo lo complete antes de empezar {servicio}.'],
+['mensajes','Recordatorio de turno','Escribe un recordatorio de turno para mandar 24 horas antes, con la opción de reprogramar. Cálido y corto.'],
+['mensajes','Cobrar sin incomodidad','Un cliente me debe ___ por {servicio}. Escríbeme un mensaje para recordarle el pago, firme pero amable.'],
+['mensajes','Seguimiento al terminar','Un cliente terminó {servicio} hace un mes. Escribe un mensaje para saber cómo sigue y ofrecerle continuar, sin presionar.'],
+['mensajes','Avisar que subes tus honorarios','Voy a subir mis honorarios de ___ a ___. Escribe el mensaje para avisarles a mis clientes actuales, con tiempo y explicando por qué.'],
+['marca','Bio profesional','Escribe 5 opciones de biografía para mi {red}. Soy {profesion} y trabajo con {cliente}. Máximo 150 caracteres.'],
+['marca','Mostrar lo que sabes','Dame 10 ideas de publicaciones para {red} que muestren lo que sé como {profesion}, respondiendo dudas comunes de {cliente}.'],
+['marca','Un caso de éxito','Convierte este caso de un cliente en una publicación para {red}, sin ningún dato que lo identifique: ___'],
+['marca','Mitos de tu profesión','Dame 7 mitos comunes sobre mi trabajo como {profesion}, con una explicación corta de cada uno para publicar en {red}.'],
+['orden','Agenda de la semana','Tengo estas sesiones y tareas esta semana: ___. Organízame la agenda dejando tiempo para descansar y para lo administrativo.'],
+['orden','Propuesta formal','Escribe una propuesta de {servicio} para ___: objetivo, cómo vamos a trabajar, duración, precio y próximos pasos.'],
+['orden','Calcular tus honorarios','Ayúdame a calcular mis honorarios por {servicio}. Mis gastos fijos son ___ y quiero trabajar ___ horas por semana. Muéstralo en una tabla.'],
+['orden','Plantilla de recibo','Diseña una plantilla simple de recibo para {servicio} con los datos que no pueden faltar. Después la ajusto a las normas de mi país.'],
+['captar',"Tu frase de una línea","Escribe 5 versiones de una frase que explique qué hago como {profesion} y para quién, en una sola línea, para usar en todos lados."],
+['captar',"Contactar sin invadir","Escribe un mensaje para contactar a una persona que podría necesitar {servicio}, sin sonar a venta ni resultar invasiva."],
+['captar',"Alianzas con otros profesionales","¿Con qué otros profesionales podría aliarme para que me recomienden con {cliente}? Dame 5 opciones y el mensaje para proponer la alianza."],
+['captar',"Una charla gratuita que trae clientes","Arma una charla gratuita de 30 minutos para {cliente} sobre ___, que aporte valor y termine invitando a {servicio}."],
+['captar',"Cuando preguntan \"¿cuánto cobras?\"","Cuando me preguntan cuánto cobro por {servicio}, ¿cómo respondo? Dame 3 respuestas que expliquen el valor antes de dar el precio."],
+['captar',"Paquetes de tu servicio","Arma 3 paquetes de {servicio} (básico, completo y premium): qué incluye cada uno y el precio sugerido."],
+['captar',"Pedir un testimonio","Escribe un mensaje para pedirle a un cliente satisfecho un testimonio sobre {servicio}, con 3 preguntas guía para que le resulte fácil."],
+['captar',"Preguntas antes de contratar","Escribe las 10 preguntas que suele hacer {cliente} antes de contratar {servicio}, con respuestas claras y cortas."],
+['captar',"Oferta de lanzamiento","Voy a lanzar un servicio nuevo: ___. Escribe una oferta de lanzamiento para mis primeros 5 clientes, con un beneficio especial y una fecha límite real."],
+['captar',"Por qué elegirte","Dame 5 razones por las que {cliente} debería elegirme como {profesion}. Lo que me diferencia es: ___."],
+['captar',"Lista de espera","Mi agenda está llena. Escribe un mensaje para invitar a las personas interesadas a una lista de espera para {servicio}, sin que pierdan el interés."],
+['captar',"Volver a escribir a quien consultó","Escribe un mail para personas que me consultaron hace meses y no contrataron {servicio}, con una novedad y dejando la puerta abierta."],
+['captar',"Responder la primera consulta","Escribe la respuesta para alguien que me escribe por primera vez preguntando por {servicio}: cálida y con 2 preguntas para entender qué necesita."],
+['captar',"Perfil en un directorio","Escribe el texto para mi perfil en un directorio de profesionales: soy {profesion}, trabajo con {cliente} y ofrezco {servicio}."],
+['captar',"Un webinar que convierte","Ármame el guion de un webinar de 45 minutos para {cliente}: estructura, puntos clave y cómo presentar {servicio} al final sin presionar."],
+['captar',"Por qué no me contratan","Estas son las razones que me dan quienes no contratan {servicio}: ___. ¿Qué podría cambiar en mi oferta o en cómo la presento?"],
+['sesiones',"Ejercicios para casa","Dame 5 ejercicios o actividades simples que mis clientes de {servicio} puedan hacer en casa sobre ___."],
+['sesiones',"Explicar algo complejo fácil","Ayúdame a explicarle a un cliente, con palabras simples y un ejemplo cotidiano, este concepto de mi trabajo: ___"],
+['sesiones',"Estructura de una sesión","Arma la estructura de una sesión de 60 minutos de {servicio}: inicio, trabajo principal y cierre, con el tiempo de cada parte."],
+['sesiones',"Medir el avance","¿Cómo puedo medir el avance de mis clientes en {servicio}? Dame 5 indicadores simples y una tabla para registrarlos."],
+['sesiones',"Un cliente que no avanza","Tengo un cliente que no avanza porque ___. Como {profesion}, dame 5 ideas para destrabar la situación."],
+['sesiones',"Cerrar un proceso","Escribe una guía de cierre para un cliente que terminó {servicio}: qué logró, qué sigue y cómo mantener lo aprendido."],
+['sesiones',"De individual a grupal","Convierte {servicio} en un taller grupal de 4 encuentros: tema de cada encuentro, actividades y materiales."],
+['sesiones',"Preparar la próxima sesión","Estas son las notas de la última sesión con un cliente: ___. Prepárame un plan para la próxima sesión."],
+['sesiones',"Hoja de bienvenida","Escribe una hoja de bienvenida para clientes nuevos de {servicio}: qué esperar, cómo vamos a trabajar, reglas de cancelación y cómo contactarme."],
+['sesiones',"Una guía para regalar","Crea una guía de 5 pasos sobre ___ para regalarle a {cliente}, con un lenguaje simple y cercano."],
+['sesiones',"Recursos para recomendar","Hazme una lista de recursos (libros, ejercicios, hábitos) que podría recomendarle a {cliente} para complementar {servicio}."],
+['sesiones',"Preguntas que abren","Dame 15 preguntas abiertas para usar en mis sesiones de {servicio} cuando un cliente se traba con ___."],
+['sesiones',"Plan de 3 meses","Arma un plan de 3 meses de {servicio} para un cliente que quiere lograr ___, con objetivos para cada mes."],
+['sesiones',"Resumen para el cliente","Convierte estas notas en un resumen amable para mandarle a mi cliente después de la sesión, sin términos técnicos: ___"],
+['sesiones',"Adaptar a cada cliente","Tengo un cliente con estas características: ___. ¿Cómo adapto {servicio} para que le sirva más?"],
+['sesiones',"Revisar tu método","Este es mi método de trabajo en {servicio}: ___. Dime qué puntos fuertes tiene, qué le falta y cómo podría explicarlo mejor."],
+['mensajes',"Confirmar una reserva","Escribe el mensaje de confirmación para cuando alguien reserva {servicio}: fecha, hora, lugar o link, y qué preparar antes."],
+['mensajes',"Cancelación de último momento","Un cliente canceló a último momento. Escribe un mensaje amable que le recuerde mi política de cancelación sin sonar molesta."],
+['mensajes',"Reprogramar por un imprevisto","Tengo que reprogramar una sesión por un imprevisto mío. Escribe el mensaje con una disculpa y 3 opciones de horario."],
+['mensajes',"Un cliente que no responde","Un cliente dejó de responder en medio de {servicio}. Escribe 2 mensajes de seguimiento, uno para la semana y otro para el mes, sin presionar."],
+['mensajes',"Celebrar un logro","Mi cliente logró ___. Escribe un mensaje para felicitarlo que lo motive a seguir."],
+['mensajes',"Encuesta de satisfacción","Escribe una encuesta de 5 preguntas para saber qué les pareció {servicio} a mis clientes. Corta y fácil de responder."],
+['mensajes',"Poner límites con amabilidad","Un cliente me escribe a cualquier hora por ___. Escribe un mensaje que ponga un límite claro con mis horarios, de forma amable."],
+['mensajes',"Respuesta automática","Escribe el mensaje automático para cuando no puedo responder: cuándo respondo y qué hacer si es urgente."],
+['mensajes',"Recordar la tarea","Escribe un recordatorio amable para que mis clientes hagan la tarea entre sesiones de {servicio}."],
+['mensajes',"Saludo por una fecha especial","Escribe un saludo para mis clientes por ___, cálido y sin vender nada."],
+['mensajes',"Ofrecer continuar","Un cliente termina {servicio} la semana que viene. Escribe el mensaje para ofrecerle continuar, explicando qué ganaría."],
+['mensajes',"Responder un reclamo","Un cliente está disconforme porque ___. Escribe una respuesta que escuche, reconozca lo que pasó y proponga una solución concreta."],
+['mensajes',"Pedir una reseña en Google","Escribe un mensaje corto para pedirle a un cliente que deje una reseña en Google sobre {servicio}, con el paso a paso para hacerlo."],
+['mensajes',"Correo mensual","Escribe un correo mensual para mis clientes y contactos: un consejo útil sobre ___, una novedad mía y una invitación suave a {servicio}."],
+['mensajes',"Bienvenida al cliente nuevo","Escribe el mensaje que le mando a un cliente nuevo apenas contrata {servicio}, para que se sienta acompañado desde el primer día."],
+['mensajes',"Derivar con amabilidad","Una persona quiere contratar {servicio}, pero no es el perfil con el que trabajo porque ___. Escribe una respuesta amable que la derive a otra opción."],
+['marca',"Calendario de contenido","Arma un calendario de 2 semanas para {red} como {profesion}: un tema por día, el formato y el gancho de la primera línea."],
+['marca',"Reel que enseña sin voz","Escribe el guion de un reel de 20 segundos con texto en pantalla que le enseñe algo útil a {cliente} sobre ___."],
+['marca',"Carrusel que enseña","Convierte este tema en un carrusel de 7 diapositivas para {red}: ___. Una idea por diapositiva y la última invitando a escribirme."],
+['marca',"Tu historia profesional","Ayúdame a contar por qué me dediqué a ser {profesion}, en un texto cercano para {red}. Estos son los datos: ___"],
+['marca',"Historias para conocer a tu público","Dame 10 ideas de cajas de preguntas y encuestas para historias que me ayuden a saber qué necesita {cliente}."],
+['marca',"Artículo para tu web","Escribe un artículo de 600 palabras para mi web sobre ___, pensado para {cliente}, claro y con subtítulos."],
+['marca',"Temas para un en vivo o podcast","Dame 8 temas para un en vivo o un episodio de podcast como {profesion}, con 3 preguntas guía para cada uno."],
+['marca',"Tu perfil de LinkedIn","Escribe el extracto de mi perfil de LinkedIn: soy {profesion}, trabajo con {cliente} y ofrezco {servicio}. Profesional pero cercano."],
+['marca',"Tu opinión sobre un tema","Ayúdame a escribir mi opinión profesional sobre ___ para {red}, clara y respetuosa, sin sonar soberbia."],
+['marca',"Cómo cambia la vida de tu cliente","Escribe una publicación sobre cómo cambia el día a día de {cliente} después de {servicio}, sin promesas exageradas y sin datos de clientes reales."],
+['marca',"Frases propias para publicar","Dame 15 frases cortas para publicar en {red} sobre lo que creo como {profesion}."],
+['marca',"Un comentario crítico","Me dejaron este comentario crítico en {red}: ___. Escribe una respuesta profesional y tranquila."],
+['marca',"Hablar en un evento","Me invitaron a hablar 10 minutos en un evento sobre ___. Arma la estructura de la charla y un cierre que invite a contactarme."],
+['marca',"Tu estilo visual","Soy {profesion} y trabajo con {cliente}. Proponme 3 estilos visuales para mi marca (colores, tipo de fotos y tono), con una explicación de cada uno."],
+['marca',"Reciclar lo que funcionó","Esta publicación me funcionó bien: ___. Conviértela en un reel, un carrusel, 3 historias y un mail."],
+['marca',"Leer tus estadísticas","Estas son las estadísticas de mis publicaciones del último mes: ___. ¿Qué contenido conecta más con {cliente} y qué debería repetir?"],
+['orden',"Tu semana ideal","Diseña mi semana ideal como {profesion}: horarios de sesiones, contenido, administración y descanso, con un máximo de ___ horas de trabajo."],
+['orden',"Registro de clientes","Diseña una planilla simple para llevar el registro de mis clientes de {servicio}: qué columnas poner y cómo usarla."],
+['orden',"Lo que ganaste de verdad","Estos son mis ingresos y gastos del mes: ___. Ordénalos y dime cuánto gané realmente y en qué puedo ahorrar."],
+['orden',"Metas del trimestre","Quiero llegar a ___ clientes en 3 meses. Divide esa meta en acciones semanales concretas."],
+['orden',"Política de cancelación","Escribe una política de cancelación y reprogramación clara y justa para {servicio}."],
+['orden',"Términos del servicio","Escribe los términos básicos de {servicio}: qué incluye, qué no, pagos, cancelaciones y confidencialidad. Después los reviso con un profesional."],
+['orden',"Ordenar ideas sueltas","Te paso la transcripción de un audio mío con ideas sueltas: ___. Ordénala en ideas, tareas y cosas para decidir."],
+['orden',"Un mail profesional","Escribe un mail profesional para ___ sobre ___. Amable, claro y de máximo 6 líneas."],
+['orden',"Checklist de una sesión","Hazme un checklist de lo que tengo que preparar antes, durante y después de cada sesión de {servicio}."],
+['orden',"Qué delegar","¿Qué tareas de mi trabajo como {profesion} podría delegar o automatizar? Dame una lista y por dónde empezar."],
+['orden',"Decidir entre dos opciones","Estoy decidiendo entre ___ y ___. Hazme una tabla con ventajas, desventajas y costos, y dime qué preguntas me faltan hacerme."],
+['orden',"Cerrar el día","Ármame una rutina de 15 minutos para cerrar mi día de trabajo y no llevarme pendientes a casa."],
+['orden',"Plantilla de notas","Diseña una plantilla para tomar notas en mis sesiones de {servicio}, con las secciones que no pueden faltar."],
+['orden',"Precio de un servicio nuevo","Quiero ofrecer ___. Ayúdame a ponerle precio según mi tiempo, mis costos y lo que cobra el mercado: ___."],
+['orden',"Cierre del mes","Hazme 10 preguntas para revisar cómo me fue este mes como {profesion} y qué cambiar el mes que viene."],
+['orden',"Cuidar tu energía","Atiendo ___ clientes por semana y me siento agotada. Ayúdame a reorganizar mi agenda para cuidar mi energía sin perder ingresos."]
+  ]},
+empresa:{icon:'🏢',label:'Trabajo en una empresa',sub:'Oficina, equipo, empleo',title:'100 prompts para tu trabajo',
+  fields:[['puesto','Tu puesto','Ej.: asistente administrativa','tu puesto'],['empresa','¿A qué se dedica tu empresa?','Ej.: una distribuidora de alimentos','tu empresa'],['equipo','¿Con quién trabajas?','Ej.: mi jefa y 4 compañeros','tu equipo'],['tarea','Una tarea que repites','Ej.: el informe semanal de ventas','tu tarea']],
+  cats:[['correos','✉️ Correos y mensajes'],['reuniones','🗣️ Reuniones'],['informes','📊 Informes y presentaciones'],['datos','🧮 Planillas y datos'],['crecer','🚀 Crecer en tu trabajo']],
+  P:[
+['correos','Un mail claro en 5 líneas','Trabajo como {puesto} en {empresa}. Escribe un mail para ___. Claro, amable y de máximo 5 líneas.'],
+['correos','Responder un mail tenso','Recibí este mail tenso: ___. Escribe una respuesta profesional y tranquila que resuelva el tema sin entrar en discusión.'],
+['correos','Pedirle algo a otra área','Necesito que otra área me envíe ___. Escribe un mensaje cortés que deje claro qué necesito y para cuándo.'],
+['correos','Decir que no a una tarea','Me pidieron ___ y no llego con los tiempos. Escribe un mensaje para {equipo} que proponga otra fecha o prioridad, sin quedar mal.'],
+['reuniones','Orden del día','Tengo una reunión con {equipo} sobre ___. Arma un orden del día de 30 minutos con los temas y el tiempo de cada uno.'],
+['reuniones','Minuta en 1 minuto','Convierte estas notas de reunión en una minuta con decisiones, tareas, responsables y fechas: ___'],
+['reuniones','Una conversación difícil','Tengo que hablar con ___ sobre ___. Ayúdame a prepararla: cómo empezar, qué decir y qué responder si se molesta.'],
+['reuniones','Presentarte ante un equipo nuevo','Me voy a presentar ante un equipo nuevo como {puesto}. Escribe una presentación de 1 minuto: quién soy, qué hago y cómo pueden contar conmigo.'],
+['informes','Tu informe en piloto automático','Cada semana hago {tarea}. Arma una plantilla con las secciones fijas y las preguntas que debo responder, para hacerlo en la mitad del tiempo.'],
+['informes','Resumen para quien no tiene tiempo','Resume este documento en 5 puntos para alguien que tiene 2 minutos, y termina con lo que hay que decidir: ___'],
+['informes','Presentación de 8 diapositivas','Arma la estructura de una presentación de 8 diapositivas sobre ___ para {equipo}: un título y 3 ideas por diapositiva.'],
+['informes','Explicar algo técnico fácil','Explica este tema de mi trabajo en {empresa} para alguien que no sabe nada del área, con un ejemplo de todos los días: ___'],
+['datos','La fórmula que necesitas','En Excel o Google Sheets necesito ___. Dime la fórmula exacta y explícame cómo usarla paso a paso.'],
+['datos','Ordenar datos desprolijos','Te paso estos datos desordenados: ___. Ordénalos en una tabla con columnas claras y sin duplicados.'],
+['datos','Qué dicen los números','Estos son los datos de ___: ___. Dime las 3 cosas más importantes que muestran y qué recomendarías hacer.'],
+['datos','Automatizar una tarea','Hago {tarea} a mano todas las semanas. Dime cómo hacerla más rápido con una planilla, una plantilla o con Claude, paso a paso.'],
+['crecer','Pedir un aumento','Quiero pedir un aumento en mi puesto de {puesto}. Ayúdame a preparar los argumentos con estos logros: ___'],
+['crecer','Tus logros del año','Convierte esta lista de cosas que hice este año en logros concretos y medibles para mi evaluación de desempeño: ___'],
+['crecer','Mejorar tu currículum','Mejora esta parte de mi currículum para un puesto de ___, con verbos de acción y resultados concretos: ___'],
+['crecer','Aprender algo en 30 días','Quiero aprender ___ para crecer en {empresa}. Arma un plan de 30 días con 20 minutos por día.'],
+['correos',"Seguimiento de un pedido","Envié un pedido a ___ hace una semana y no tuve respuesta. Escribe un mail de seguimiento amable y directo."],
+['correos',"Agradecer a un compañero","Escribe un mensaje para agradecerle a ___ por ___, que se note sincero y específico."],
+['correos',"Anunciar un cambio al equipo","Tengo que avisarle a {equipo} que ___. Escribe un mensaje claro, con el motivo y qué cambia para cada uno."],
+['correos',"Mail a un cliente","Trabajo como {puesto} en {empresa}. Escribe un mail a un cliente para ___. Profesional y cordial."],
+['correos',"Reconocer un error","Cometí este error en el trabajo: ___. Escribe un mensaje para {equipo} que lo reconozca, explique cómo lo solucioné y qué haré para que no se repita."],
+['correos',"Mensaje de ausencia","Escribe el mensaje automático de ausencia para mi correo: del ___ al ___, y a quién contactar mientras tanto."],
+['correos',"De largo a corto","Acorta este mensaje a la mitad sin perder lo importante: ___"],
+['correos',"Cambiar el tono","Reescribe este mensaje para que suene más amable y menos cortante, sin cambiar lo que pido: ___"],
+['correos',"Presentarte por mail","Soy la nueva {puesto} en {empresa}. Escribe un mail para presentarme ante otras áreas y ofrecer mi ayuda."],
+['correos',"Reclamo a un proveedor","Un proveedor nos falló con ___. Escribe un reclamo firme y profesional que pida una solución con fecha."],
+['correos',"Recordar sin molestar","Necesito que ___ me entregue ___ antes del ___. Escribe un recordatorio que no suene a reto."],
+['correos',"Responder varios mails","Te paso estos mails que recibí: ___. Escribe una respuesta corta para cada uno."],
+['correos',"Felicitar al equipo","Escribe un mensaje para felicitar a {equipo} por ___, que motive y reconozca el esfuerzo de cada uno."],
+['correos',"Pedir ayuda","Estoy trabada con ___. Escribe un mensaje para pedirle ayuda a un compañero sin que parezca que no sé hacer mi trabajo."],
+['correos',"Un mail en inglés","Traduce este mail al inglés con un tono profesional y natural, y explícame las frases más importantes: ___"],
+['correos',"Dar una mala noticia","Tengo que comunicar que ___. Escribe un mensaje honesto y empático, con los próximos pasos."],
+['reuniones',"Preguntas que muestran preparación","Voy a una reunión sobre ___. Dame 5 preguntas inteligentes que muestren que me preparé."],
+['reuniones',"Resumir una reunión grabada","Esta es la transcripción de una reunión: ___. Resúmela en decisiones, tareas con responsables y temas pendientes."],
+['reuniones',"Proponer una idea","Quiero proponerle a {equipo} esta idea: ___. Ayúdame a presentarla en 3 minutos: problema, propuesta, beneficios y primer paso."],
+['reuniones',"Reunión uno a uno","Tengo una reunión uno a uno con mi jefe o jefa. Ayúdame a preparar qué contar, qué pedir y qué preguntar."],
+['reuniones',"Reuniones más cortas","Nuestras reuniones de equipo duran demasiado. Dame 7 reglas simples para que sean más cortas y útiles."],
+['reuniones',"Responder una objeción","En la reunión seguro me van a decir que ___. Prepárame 3 respuestas tranquilas y con argumentos."],
+['reuniones',"Dar feedback","Tengo que darle feedback a ___ sobre ___. Ayúdame a decirlo con respeto, con ejemplos concretos y una propuesta de mejora."],
+['reuniones',"Recibir feedback","Me dieron este feedback: ___. Ayúdame a entenderlo, a responder sin ponerme a la defensiva y a armar un plan de mejora."],
+['reuniones',"Lluvia de ideas guiada","Voy a coordinar una lluvia de ideas con {equipo} sobre ___. Arma una dinámica de 30 minutos para que todos participen."],
+['reuniones',"Reunión con un cliente","Tengo una reunión con un cliente para ___. Prepárame la agenda, los puntos clave y las posibles preguntas difíciles."],
+['reuniones',"Presentar resultados","Tengo que presentar estos resultados en 5 minutos: ___. Ordénalos como una historia simple: qué pasó, por qué y qué sigue."],
+['reuniones',"Mediar un conflicto","Dos personas de mi equipo están en conflicto por ___. Dame una guía para conversar con ambas y llegar a un acuerdo."],
+['reuniones',"Mensaje después de la reunión","Escribe el mensaje de seguimiento de la reunión de hoy con estos acuerdos: ___"],
+['reuniones',"Entrevista de trabajo","Tengo una entrevista para un puesto de ___. Prepárame las 10 preguntas más probables y cómo responderlas con mi experiencia: ___"],
+['reuniones',"Hablar en público sin nervios","Tengo que hablar frente a ___ personas sobre ___. Dame un guion y 5 técnicas para manejar los nervios."],
+['reuniones',"Capacitar a alguien nuevo","Tengo que enseñarle a una persona nueva {tarea}. Arma un plan de 5 días con qué enseñar cada día."],
+['informes',"Informe mensual","Arma la estructura de un informe mensual para mi puesto de {puesto}: secciones, qué datos incluir y cómo mostrar los resultados."],
+['informes',"Mejorar la redacción","Mejora la redacción de este informe para que sea más claro y profesional, sin cambiar los datos: ___"],
+['informes',"El gráfico adecuado","Tengo estos datos: ___. ¿Qué tipo de gráfico los muestra mejor y qué título le pondrías?"],
+['informes',"Propuesta de mejora","Escribe una propuesta formal para mejorar ___ en mi trabajo: situación actual, propuesta, costos, beneficios y plan."],
+['informes',"Procedimiento paso a paso","Escribe el procedimiento paso a paso de {tarea}, para que cualquier persona del equipo pueda hacerlo."],
+['informes',"Preguntas frecuentes internas","Escribe las 10 preguntas que más me hacen sobre {tarea}, con respuestas claras, para compartir con {equipo}."],
+['informes',"Resumen de un documento largo","Resume este documento en una página, con los puntos que afectan a mi trabajo como {puesto}: ___"],
+['informes',"Una diapositiva que se entiende","Este es el contenido de una diapositiva: ___. Reescríbelo con un título claro y un máximo de 3 ideas cortas."],
+['informes',"Qué decir en cada diapositiva","Escribe lo que voy a decir en cada diapositiva de esta presentación, natural, como si hablara: ___"],
+['informes',"Informe para la dirección","Convierte este informe técnico en un resumen para la dirección: 5 líneas, el impacto y la decisión que se necesita: ___"],
+['informes',"Comparar opciones","Compara estas opciones para ___: ___. Hazme una tabla con precio, ventajas, desventajas y una recomendación."],
+['informes',"Ortografía y gramática","Revisa la ortografía y la gramática de este texto y marca qué cambiaste: ___"],
+['informes',"Encuesta interna","Escribe una encuesta de 8 preguntas para saber qué opina {equipo} sobre ___."],
+['informes',"Plantilla para todos","Diseña una plantilla de ___ para que la usemos todos en el equipo, con las secciones y un ejemplo de qué poner en cada una."],
+['informes',"Comunicado interno","Escribe un comunicado interno para todo el personal sobre ___. Claro, corto y con un tono cercano."],
+['informes',"Lecciones aprendidas","Terminamos el proyecto ___. Ayúdame a escribir las lecciones aprendidas: qué salió bien, qué no y qué haríamos distinto."],
+['datos',"Tabla dinámica fácil","Explícame paso a paso cómo hacer una tabla dinámica en Excel para ___, como si nunca hubiera hecho una."],
+['datos',"Una fórmula que da error","Esta fórmula me da error: ___. Explícame por qué y dame la versión corregida."],
+['datos',"Limpiar una lista","Te paso esta lista con nombres y datos mezclados: ___. Sepárala en columnas y corrige mayúsculas y espacios."],
+['datos',"Cruzar dos planillas","Tengo dos planillas: una con ___ y otra con ___. Explícame cómo cruzarlas con BUSCARV o BUSCARX, paso a paso."],
+['datos',"Pintar celdas solas","Quiero que en mi planilla se pinten de rojo los ___ y de verde los ___. Explícame cómo hacerlo con formato condicional."],
+['datos',"Calcular porcentajes","Con estos datos: ___, calcula el porcentaje de cambio entre un mes y otro, y explícame la fórmula."],
+['datos',"Planilla de seguimiento","Diseña una planilla para hacer el seguimiento de {tarea}: columnas, estados y cómo ver de un vistazo qué está atrasado."],
+['datos',"Presupuesto del área","Ayúdame a armar un presupuesto para ___ con estos gastos: ___. En una tabla con totales y porcentajes."],
+['datos',"Encontrar errores","Revisa estos datos y dime si ves errores, duplicados o valores raros: ___"],
+['datos',"De datos a conclusiones","Estos son los resultados del mes: ___. Escribe 3 conclusiones y 3 recomendaciones en lenguaje simple."],
+['datos',"Un tablero simple","Quiero un tablero simple en Google Sheets para ver ___. Dime qué indicadores poner y cómo armarlo."],
+['datos',"Calendario de vencimientos","Tengo estos vencimientos: ___. Ordénalos en un calendario y dime qué hacer primero."],
+['datos',"De texto a tabla","Convierte este texto en una tabla ordenada, con las columnas que correspondan: ___"],
+['datos',"Automatizar en Excel","Quiero automatizar ___ en Excel. Dime si conviene una macro y dame los pasos para crearla sin saber programar."],
+['datos',"Cuánto tiempo te lleva","Hago {tarea} y tardo ___. Calcula cuánto tiempo le dedico por mes y cuánto ahorraría si lo hiciera en la mitad."],
+['datos',"Preguntarle a tus datos","Te paso esta tabla: ___. ¿Cuál es el mejor y el peor resultado, y qué patrón ves?"],
+['crecer',"Plan de carrera","Hoy soy {puesto} y quiero llegar a ___. Arma un plan de 12 meses con habilidades, acciones y señales de avance."],
+['crecer',"Negociar condiciones","Quiero negociar ___ (horario, trabajo remoto o tareas). Ayúdame a preparar la conversación con argumentos y alternativas."],
+['crecer',"Ordenar tu semana","Estas son mis tareas de la semana: ___. Ordénalas por importancia y urgencia, y ármame un plan día por día."],
+['crecer',"Decir que no a tu jefe","Mi jefe o jefa me pidió ___ y ya estoy al límite. Ayúdame a responder con respeto, mostrando mis prioridades actuales."],
+['crecer',"Tu LinkedIn","Escribe el titular y el extracto de mi LinkedIn. Soy {puesto} y mis logros son: ___"],
+['crecer',"Carta de presentación","Escribe una carta de presentación para el puesto de ___ en ___, usando esta experiencia: ___"],
+['crecer',"Pedir un cambio de área","Quiero pasarme al área de ___. Ayúdame a preparar la conversación con mi jefe o jefa y qué argumentos usar."],
+['crecer',"Cuando sientes que no alcanza","Siento que no estoy a la altura de mi puesto de {puesto}. Hazme preguntas para ver mis logros reales y armemos una lista."],
+['crecer',"Aprender una herramienta","Tengo que aprender ___ para mi trabajo. Explícame lo básico en 10 pasos, con un ejercicio práctico al final."],
+['crecer',"Conocer gente en un evento","Voy a un evento de ___. Dame 5 formas de empezar una conversación y cómo seguir el contacto después."],
+['crecer',"Objetivos que se miden","Convierte estos objetivos vagos en objetivos claros y medibles para mi trabajo: ___"],
+['crecer',"Tu evaluación de desempeño","Me toca la evaluación de desempeño. Prepárame una lista de logros, aprendizajes y metas para el próximo año con esto: ___"],
+['crecer',"Cuidar tu tiempo libre","Trabajo como {puesto} y siento que no me alcanza el tiempo. Dame 7 cambios concretos para cuidar mi tiempo libre."],
+['crecer',"Liderar por primera vez","Me ascendieron y ahora lidero a {equipo}. Dame un plan para mis primeros 30 días como líder."],
+['crecer',"Renunciar con elegancia","Decidí dejar mi trabajo. Escribe una carta de renuncia profesional y agradecida, con un período de transición."],
+['crecer',"Claude en tu día a día","Trabajo como {puesto} y repito {tarea}. Dame 10 formas concretas de usar Claude en mi día a día para ahorrar tiempo."]
+  ]}
+};
+for(const k in PROFILES){const p=PROFILES[k];p.P.sort((a,b)=>p.cats.findIndex(c=>c[0]===a[0])-p.cats.findIndex(c=>c[0]===b[0]))}
+
+/* ================= ESTADO ================= */
+const KEY='ialogix-prompts-v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+let st=Object.assign({profile:'ventas',me:{},fav:[],hideHow:false},load());
+if(!PROFILES[st.profile])st.profile='ventas';
+let cat='all',q='';
+const prof=()=>PROFILES[st.profile];
+const me=()=>(st.me[st.profile]=st.me[st.profile]||{});
+const PH=()=>Object.fromEntries(prof().fields.map(f=>[f[0],f[3]]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fill=t=>{const ph=PH();return t.replace(/\{(\w+)\}/g,(m,k)=>(me()[k]||'').trim()||`[${ph[k]}]`)};
+const show=t=>{const ph=PH();return esc(t).replace(/\{(\w+)\}/g,(m,k)=>{const v=(me()[k]||'').trim();return v?`<span class="v">${esc(v)}</span>`:`<span class="v empty">${ph[k]}</span>`}).replace(/___/g,'<span class="gap">___</span>')};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* ================= UI ================= */
+function renderProfiles(){
+  document.getElementById('profiles').innerHTML=Object.entries(PROFILES).map(([k,p])=>`<button class="prof${st.profile===k?' on':''}" data-k="${k}" aria-pressed="${st.profile===k}"><span class="ic">${p.icon}</span><span><b>${p.label}</b><small>${p.sub}</small></span></button>`).join('');
+  document.querySelectorAll('.prof').forEach(b=>b.onclick=()=>{st.profile=b.dataset.k;cat='all';save();renderAll()});
+  document.getElementById('htitle').textContent=prof().title;
+}
+let tSave;
+function renderFields(){
+  const el=document.getElementById('fields');
+  el.innerHTML=prof().fields.map(([k,l,ph])=>`<label>${l}<input data-k="${k}" placeholder="${esc(ph)}" autocomplete="off" value="${esc(me()[k]||'')}"></label>`).join('');
+  el.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{me()[inp.dataset.k]=inp.value;save();renderGrid();clearTimeout(tSave);const s=document.getElementById('saved');s.textContent='✓ Guardado: los prompts ya usan tus datos';tSave=setTimeout(()=>s.textContent='',2200)});
+}
+function renderCats(){
+  const p=prof(),favs=st.fav.filter(f=>f.startsWith(st.profile+':'));
+  const counts={all:p.P.length,fav:favs.length};p.cats.forEach(([k])=>counts[k]=p.P.filter(x=>x[0]===k).length);
+  const list=[['all','Todos'],['fav','★ Favoritos']].concat(p.cats);
+  document.getElementById('cats').innerHTML=list.map(([k,l])=>`<button class="cat${cat===k?' on':''}" data-k="${k}">${l}<span class="n">${counts[k]}</span></button>`).join('');
+  document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.k;renderCats();renderGrid()});
+}
+function renderGrid(){
+  const p=prof(),nq=norm(q.trim());
+  const items=p.P.map((x,i)=>({x,i,id:st.profile+':'+i})).filter(({x,id})=>(cat==='all'||(cat==='fav'?st.fav.includes(id):x[0]===cat))&&(!nq||norm(x[1]+' '+fill(x[2])).includes(nq)));
+  document.getElementById('count').textContent=items.length===1?'1 prompt':`${items.length} prompts`;
+  const g=document.getElementById('grid');
+  if(!items.length){g.innerHTML=`<div class="card empty-state" style="grid-column:1/-1">${cat==='fav'?'Todavía no tienes favoritos. Toca la ☆ de un prompt para guardarlo aquí.':'No encontramos prompts con esa palabra. Prueba con otra.'}</div>`;return}
+  const STAR_ON='<svg width="20" height="20" viewBox="0 0 24 24" fill="#e0704f"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8z"/></svg>';
+  const STAR_OFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f675b" stroke-width="1.8"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8z"/></svg>';
+  g.innerHTML=items.map(({x,i,id})=>{
+    const fav=st.fav.includes(id),label=p.cats.find(c=>c[0]===x[0])[1];
+    return `<article class="card pc">
+      <div class="hd"><span class="no">${String(i+1).padStart(3,'0')}</span><h3>${esc(x[1])}</h3>
+        <button class="star" data-id="${id}" aria-label="${fav?'Quitar de favoritos':'Guardar en favoritos'}">${fav?STAR_ON:STAR_OFF}</button></div>
+      <span class="tag">${label}</span>
+      <div class="txt">${show(x[2])}</div>
+      <div class="ft"><button class="how" data-v="0">▶ ¿Cómo lo uso?</button><button class="copy" data-i="${i}">Copiar</button></div>
+    </article>`}).join('');
+  g.querySelectorAll('.star').forEach(b=>b.onclick=()=>{const id=b.dataset.id;st.fav=st.fav.includes(id)?st.fav.filter(f=>f!==id):st.fav.concat(id);save();renderCats();renderGrid()});
+  g.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+    const t=fill(p.P[+b.dataset.i][2]);
+    try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+    b.textContent='¡Copiado!';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600);
+  });
+  g.querySelectorAll('.how').forEach(b=>b.onclick=()=>openVideo(+b.dataset.v,true));
+}
+function renderAll(){renderProfiles();renderFields();renderCats();renderGrid()}
+document.getElementById('q').oninput=e=>{q=e.target.value;renderGrid()};
+
+/* ================= VIDEOS ================= */
+const PASTE='Ayúdame a calcular el precio de la vela de lavanda. Mis costos son: ___. Dame el precio final con 50%, 60% y 70% de ganancia, en una tabla.';
+const VIDEOS=[
+{tab:'📋 Copiar y pegar un prompt',dur:23,init:{screen:'pa',producto:'',copied:false},
+ cap:[[0,'Completa tus datos una sola vez'],[4,'El prompt se arma solo con tu negocio'],[6.2,'Toca Copiar'],[8.4,'Abre Claude y pega (toque largo → Pegar)'],[12.6,'Cambia el ___ por tu dato'],[17.4,'Envía y listo']],
+ ev:[{t:1.2,click:[30,27]},{t:1.6,type:'producto',text:'la vela de lavanda',dur:2},
+     {t:6.6,click:[82,80]},{t:6.7,set:{copied:true}},{t:6.8,toast:'Copiado ✓'},
+     {t:8.3,set:{screen:'chat'}},{t:9.3,click:[60,82]},{t:10.2,set:{input:PASTE,focus:'input'}},
+     {t:12.8,blank:'cera 2 USD, mecha 0,20 USD, frasco 1 USD',dur:3},
+     {t:17.3,click:[91,88]},{t:17.4,send:1},
+     {t:18.2,say:'Costo total: 3,20 USD\n• Con 50% de ganancia: 4,80 USD\n• Con 60%: 5,12 USD\n• Con 70%: 5,44 USD',dur:2.5}]},
+{tab:'⬇️ Descargar lo que te arma Claude',dur:18,init:{screen:'chat'},
+ cap:[[0,'Pide algo para descargar: tabla, documento o planilla'],[6.4,'Se abre a la derecha'],[9.4,'Toca el botón de descarga'],[11.8,'Elige el formato'],[13,'Se guarda en tu carpeta de Descargas']],
+ ev:[{t:1,click:[60,82]},{t:1.3,type:'input',text:'Hazme una planilla con mis costos que pueda descargar en Excel.',dur:3.5},
+     {t:5.3,click:[91,88]},{t:5.4,send:1},{t:5.9,say:'Listo, aquí está tu planilla.',dur:.8},
+     {t:6.6,set:{panel:{title:'costos.xlsx',reveal:0}}},{t:6.7,reveal:1,dur:2},
+     {t:10,click:[95,6]},{t:10.2,set:{dl:1}},{t:12.2,click:[88,14]},{t:12.5,set:{dl:0}},{t:12.7,toast:'Descargado: costos.xlsx ✓'}]}
+];
+
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function stateAt(v,t){
+  const s=Object.assign({screen:'chat',input:'',messages:[],panel:null,toast:null,focus:null,dl:0},structuredClone(v.init));
+  for(const e of v.ev){
+    if(e.t>t)break;
+    const k=e.dur?clamp((t-e.t)/e.dur):1;
+    if(e.set)for(const key in e.set)s[key]=structuredClone(e.set[key]);
+    if(e.type){const txt=e.text.slice(0,Math.round(k*e.text.length));s.focus=e.type;s[e.type]=txt}
+    if(e.blank)s.input=s.input.replace('___',e.blank.slice(0,Math.round(k*e.blank.length))+'⁣');
+    if(e.send){s.messages.push({r:'u',text:s.input.replace('⁣','')});s.input='';s.focus=null}
+    if(e.say)s.messages.push({r:'a',text:e.say.slice(0,Math.round(k*e.say.length))});
+    if(e.reveal&&s.panel)s.panel.reveal=k;
+    if(e.toast)s.toast=(t-e.t<2.3)?e.toast:null;
+  }
+  return s;
+}
+function cursorAt(v,t){
+  const kp=[{t:0,x:62,y:52}].concat(v.ev.filter(e=>e.click).map(e=>({t:e.t,x:e.click[0],y:e.click[1]})));
+  let i=0;while(i+1<kp.length&&kp[i+1].t<=t)i++;
+  const a=kp[i],b=kp[i+1];if(!b)return a;
+  const st0=Math.max(a.t+.2,b.t-.8);if(t<=st0)return a;
+  const k=ease(clamp((t-st0)/(b.t-st0)));return{x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k};
+}
+function rippleAt(v,t){for(const e of v.ev)if(e.click&&t>=e.t&&t-e.t<.5)return{x:e.click[0],y:e.click[1],k:(t-e.t)/.5};return null}
+function capAt(v,t){let c='';for(const [ct,tx] of v.cap)if(ct<=t)c=tx;return c}
+const C=(x,y,w,h,cls,inner='',stl='')=>`<div class="a ${cls}" style="left:${x-w/2}%;top:${y-h/2}%;width:${w}%;height:${h}%;${stl}">${inner}</div>`;
+const B=(l,t,w,h,cls,inner='',stl='')=>`<div class="a ${cls}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;${stl}">${inner}</div>`;
+const CARET='<span class="caret"></span>';
+
+function renderScene(s){
+  if(s.screen==='pa')return renderPA(s);
+  let h='';const P=!!s.panel,right=P?56:100,cx=(20+right)/2;
+  h+=B(0,0,20,100,'sb');
+  h+=B(1.5,1.2,17,5,'sblogo','<i>✳</i>Claude');
+  [['＋  Nuevo chat',9],['Buscar',15],['Proyectos',21],['Artifacts',27]].forEach(([l,y])=>h+=C(10,y,17,5,'sbi',l));
+  h+=C(10,93,17,6,'mprof','<i>M</i>María');
+  if(!s.messages.length)h+=C(cx,40,64,9,'hello','<i>✳</i>¿En qué te ayudo hoy?');
+  else{
+    let m='';for(const x of s.messages)m+=x.r==='u'?`<div class="mu">${esc(x.text)}</div>`:`<div class="ma"><i>✳</i><div>${esc(x.text)}</div></div>`;
+    const l=P?22:24,w=(right-l)-(P?3:6);h+=B(l,4,w,71,'msgs',m);
+  }
+  const il=P?22:26,ir=P?54:94,iw=ir-il,on=s.focus==='input';
+  h+=B(il,78,iw,15,'inbox'+(on?' on':''));
+  let txt;
+  if(s.input){const parts=s.input.split('⁣');txt=esc(parts[0]).replace(/___/g,'<span class="gp">___</span>')+(parts.length>1?CARET+esc(parts[1]):(on?CARET:''));}
+  else txt=on?CARET:'<span class="ph">Escribe un mensaje…</span>';
+  h+=B(il+1.6,79.6,iw-3.2,6.6,'intext',`<div>${txt}</div>`);
+  h+=C(il+3,88,3.2,5,'bplus','+');
+  h+=C(ir-3,88,3.4,5.4,'bsend'+(s.input?'':' off'),'↑');
+  if(P){
+    const p=s.panel;h+=B(56,0,44,100,'panel');h+=B(56,0,44,12,'phead',esc(p.title));h+=C(95,6,4,6,'pdl'+(s.dl?' on':''),'⤓');
+    const rows=[['Cera de soja','2,00'],['Mecha','0,20'],['Frasco','1,00'],['Costo total','3,20'],['Precio (50%)','4,80']];
+    const n=Math.round(clamp(p.reveal)*rows.length);
+    let tb='<table><tr><th>Insumo</th><th>USD</th></tr>';rows.slice(0,n).forEach((r,i)=>tb+=`<tr><td${i>2?' style="font-weight:700"':''}>${r[0]}</td><td>${r[1]}</td></tr>`);
+    h+=B(56,14,44,80,'ptab',tb+'</table>');
+    if(s.dl){h+=B(77,10,22,14,'dlm');h+=C(88,14,20,5,'dli on','Descargar Excel (.xlsx)');h+=C(88,20,20,5,'dli','Descargar PDF');}
+  }
+  if(s.toast)h+=C(cx,6,32,6,'toast',esc(s.toast));
+  return h;
+}
+function renderPA(s){
+  let h=B(0,0,100,100,'pa');
+  h+=B(6,5,60,8,'pah','<i>ia</i>100 prompts para tu negocio');
+  h+=B(6,17,30,4,'palab','Tu producto estrella');
+  const on=s.focus==='producto';
+  h+=B(6,22,48,7,'pafield'+(on?' on':''),s.producto?esc(s.producto)+(on?CARET:''):'<span class="ph">Ej.: la vela de lavanda</span>');
+  h+=B(6,36,88,52,'pacard');
+  h+=B(9,40,60,6,'patitle','Calcular el precio');
+  const prod=s.producto?`<span class="vv">${esc(s.producto)}</span>`:'<span class="ve">tu producto</span>';
+  h+=B(9,48,82,22,'patxt',`<div>Ayúdame a calcular el precio de ${prod}. Mis costos son: <span class="ve">___</span>. Dame el precio final con 50%, 60% y 70% de ganancia, en una tabla.</div>`);
+  h+=C(82,80,13,6.5,'pacopy'+(s.copied?' ok':''),s.copied?'¡Copiado!':'Copiar');
+  if(s.toast)h+=C(50,6,22,6,'toast',esc(s.toast));
+  return h;
+}
+
+let PL=null,curV=0;
+function mountPlayer(root,v,autoplay){
+  root.innerHTML=`<div class="player" id="pl"><div class="screen"><div class="frame" id="fr">
+    <div class="scene" id="sc"></div><div class="ripple" id="rp"></div>
+    <svg class="cursor" id="cu" viewBox="0 0 24 24"><path d="M4 2l15 11.2-6.6.8 3.9 7.4-3 1.6-3.9-7.5L4 20z" fill="#1f1d1a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div class="cap" id="cp"></div>
+    <button class="big" id="bg" aria-label="Reproducir"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button>
+    <div class="endov" id="eo"><b>¡Listo!</b><button id="rw">↺ Ver de nuevo</button></div>
+  </div></div>
+  <div class="ctrl"><button id="pp" aria-label="Reproducir o pausar"></button>
+    <input type="range" id="sk" min="0" max="${v.dur}" step="0.05" value="0" aria-label="Avance del video">
+    <span class="tm" id="tm"></span><button class="sp" id="spd" aria-label="Velocidad">1×</button>
+    <button id="fs" aria-label="Pantalla completa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>`;
+  const $=id=>root.querySelector('#'+id);
+  const S={t:0,playing:false,rate:1,last:0,sig:'',raf:0};
+  const IP='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#eee"/></svg>',IZ='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#eee"/></svg>';
+  const fmt=x=>`0:${String(Math.floor(x)).padStart(2,'0')}`;
+  function draw(){
+    const s=stateAt(v,S.t),sig=JSON.stringify(s);if(sig!==S.sig){$('sc').innerHTML=renderScene(s);S.sig=sig}
+    const c=cursorAt(v,S.t);$('cu').style.left=c.x+'%';$('cu').style.top=c.y+'%';
+    const r=rippleAt(v,S.t),rp=$('rp');if(r){rp.style.left=r.x+'%';rp.style.top=r.y+'%';rp.style.opacity=1-r.k;rp.style.transform=`scale(${.4+r.k*.9})`}else rp.style.opacity=0;
+    const cap=capAt(v,S.t);if($('cp').textContent!==cap)$('cp').textContent=cap;
+    $('sk').value=S.t;$('tm').textContent=`${fmt(S.t)} / ${fmt(v.dur)}`;$('pp').innerHTML=S.playing?IZ:IP;
+    $('bg').style.display=(!S.playing&&S.t<v.dur-.05)?'grid':'none';$('eo').classList.toggle('show',S.t>=v.dur-.01);
+  }
+  function loop(ts){if(!S.playing)return;if(S.last)S.t+=(ts-S.last)/1000*S.rate;S.last=ts;if(S.t>=v.dur){S.t=v.dur;S.playing=false;draw();return}draw();S.raf=requestAnimationFrame(loop)}
+  function play(){if(S.t>=v.dur)S.t=0;S.playing=true;S.last=0;cancelAnimationFrame(S.raf);S.raf=requestAnimationFrame(loop);draw()}
+  function pause(){S.playing=false;cancelAnimationFrame(S.raf);draw()}
+  $('bg').onclick=play;$('pp').onclick=()=>S.playing?pause():play();
+  $('fr').addEventListener('click',e=>{if(e.target.closest('button'))return;S.playing?pause():(S.t<v.dur&&play())});
+  $('sk').oninput=e=>{S.t=+e.target.value;draw()};
+  $('spd').onclick=()=>{S.rate=S.rate===1?1.5:S.rate===1.5?.75:1;$('spd').textContent=(S.rate===.75?'0,75':S.rate===1.5?'1,5':'1')+'×'};
+  $('fs').onclick=()=>{const p=$('pl');try{document.fullscreenElement?document.exitFullscreen():(p.requestFullscreen||p.webkitRequestFullscreen).call(p)}catch(e){}};
+  $('rw').onclick=()=>{S.t=0;play()};
+  draw();if(autoplay)play();
+  return{destroy(){S.playing=false;cancelAnimationFrame(S.raf)}};
+}
+function renderTabs(){
+  document.getElementById('vtabs').innerHTML=VIDEOS.map((v,i)=>`<button class="vtab${i===curV?' on':''}" data-i="${i}">${v.tab}</button>`).join('');
+  document.querySelectorAll('.vtab').forEach(b=>b.onclick=()=>openVideo(+b.dataset.i,false));
+}
+function openVideo(i,fromCard){
+  curV=i;if(st.hideHow){st.hideHow=false;save();applyHow()}
+  renderTabs();if(PL)PL.destroy();PL=mountPlayer(document.getElementById('vid'),VIDEOS[i],fromCard);
+  if(fromCard)document.getElementById('howsec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function applyHow(){document.getElementById('howbody').style.display=st.hideHow?'none':'';document.getElementById('howtog').textContent=st.hideHow?'Ver videos':'Ocultar videos';if(st.hideHow&&PL){PL.destroy()}}
+document.getElementById('howtog').onclick=()=>{st.hideHow=!st.hideHow;save();applyHow();if(!st.hideHow)openVideo(curV,false)};
+
+renderAll();renderTabs();applyHow();if(!st.hideHow)PL=mountPlayer(document.getElementById('vid'),VIDEOS[0],false);
+</script>
+
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<script>
+(function(){
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SEL='.card,.pc,.sbtn,.player,.hero,.stephead,.prof,.cat';
+  let io=null;
+  if(!reduce&&'IntersectionObserver' in window){
+    io=new IntersectionObserver(es=>{let d=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(d++*60)+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+  }
+  function tag(root){
+    if(!io)return;
+    (root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(el=>{
+      if(el.closest('.frame')||el.dataset.rv)return;
+      el.dataset.rv=1;el.classList.add('rv');io.observe(el);
+    });
+  }
+  tag(document);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.closest('.frame'))tag(n.parentNode||n)}))).observe(document.body,{childList:true,subtree:true});
+  const hdr=document.querySelector('header.top'),b=document.querySelectorAll('.blob'),root=document.documentElement;
+  let lastY=scrollY,v=0,raf=0;
+  function tick(){
+    const y=scrollY,dy=y-lastY;lastY=y;
+    v=v*.86+(-dy*.35)*.14; if(Math.abs(v)<.02)v=0;
+    const c=Math.max(-9,Math.min(9,v));
+    if(!reduce){root.style.setProperty('--sv',c.toFixed(2));
+      b[0]&&(b[0].style.transform=`translate3d(0,${y*.18}px,0)`);
+      b[1]&&(b[1].style.transform=`translate3d(0,${-y*.12}px,0) rotate(${y*.02}deg)`);
+      b[2]&&(b[2].style.transform=`translate3d(${y*.05}px,${-y*.22}px,0)`);}
+    hdr&&hdr.classList.toggle('shrink',y>20);
+    raf=(v!==0||Math.abs(dy)>0)?requestAnimationFrame(tick):0;
+  }
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+})();
+</script>
+</body>
+</html>

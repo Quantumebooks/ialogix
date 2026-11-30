@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reto 7 días con Claude · ia.logix</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f1;--fg:#1c1a22;--card:#fff;--border:#e6e0ea;--muted:#6c6878;--soft:#f0ebf7;--accent:#6c4cf1;--accent-fg:#fff;--accent-soft:#ece6ff;--coral:#ff7b5c;--coral-soft:#ffe8e0;--ok:#1fa37a;--sans:'Figtree',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.12}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+header.top{display:flex;align-items:center;gap:10px;padding:16px 0}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-weight:800;font-size:17px}
+.top b{font-family:var(--serif);font-size:19px;display:block;line-height:1}
+.top small{color:var(--muted);font-size:12px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin:6px 0 18px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.hero h1{font-size:clamp(28px,4vw,42px);margin-top:4px}
+.hero p{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .lab{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .lab b{font-family:var(--serif);font-size:34px;display:block}
+.ring .lab small{color:var(--muted);font-size:12px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.sec{margin-bottom:16px}
+.sec h2{font-size:20px}
+.howhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toggle{border:1px solid var(--border);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;min-height:40px}
+.howbody{max-width:760px;margin-top:12px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:16px;position:sticky;top:70px;z-index:20;padding:6px 0}
+.dbtn{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--border);background:rgba(255,255,255,.85);border-radius:14px;padding:9px 4px;min-height:64px;font-weight:700}
+.dbtn small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.dbtn .n{font-family:var(--serif);font-size:20px;line-height:1}
+.dbtn.on{border-color:var(--accent);background:var(--accent-soft)}
+.dbtn.done .n::after{content:' ✓';color:var(--ok)}
+.day{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.dhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.dic{font-size:34px;line-height:1;flex:none;width:58px;height:58px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center}
+.dhead h2{font-size:clamp(22px,3vw,28px)}
+.dhead p{margin:4px 0 0;color:var(--muted)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.meta span{font-size:12.5px;font-weight:700;background:var(--coral-soft);color:#a3462a;border-radius:999px;padding:3px 10px}
+h3{font-size:16px;font-family:var(--sans);font-weight:800;margin:16px 0 8px}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.8);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer;font-weight:500}
+.tasks input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:2px}
+.tasks label.done{color:var(--muted);text-decoration:line-through}
+.prompt{background:#1c1a22;color:#f3eefc;border-radius:14px;padding:16px;font-size:14.5px;line-height:1.6;white-space:pre-wrap}
+.prompt .gap{background:rgba(255,123,92,.25);color:#ffc2b2;font-weight:700;border-radius:5px;padding:0 4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.copy{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--accent);color:var(--accent-fg);font-weight:700;padding:11px 18px;border-radius:10px;min-height:46px}
+.copy.ok{background:var(--ok)}
+.btn{border:1px solid var(--border);background:#fff;border-radius:10px;padding:11px 16px;font-weight:700;min-height:46px}
+.how{border:0;background:transparent;color:var(--accent);font-weight:700;font-size:14px;padding:8px 4px;min-height:40px}
+.tip{background:var(--coral-soft);border:1px solid #ffd2c4;border-radius:14px;padding:14px;font-size:14.5px;margin-top:14px}
+.goal{background:#e6f6ef;border:1px solid #bfe7d5;border-radius:14px;padding:14px;font-size:14.5px;margin-top:14px}
+.note{width:100%;min-height:110px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:12px;resize:vertical}
+.note:focus,.btn:focus-visible,.copy:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,76,241,.18)}
+.donebar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.bigdone{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:16px;min-height:52px;color:#fff;background:var(--fg)}
+.bigdone.is{background:var(--ok)}
+.saved{font-size:13px;color:var(--muted)}
+.final{text-align:center;padding:34px 18px}
+.final h1{font-size:clamp(26px,4vw,40px)}
+.final p{color:var(--muted);max-width:56ch;margin:8px auto 16px}
+.final .acts{justify-content:center}
+.disc{font-size:12px;color:var(--muted);text-align:center;margin-top:30px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r));opacity:.9}}
+
+/* ---------- player ---------- */
+.player{background:#1b1a18;border-radius:16px;padding:8px}
+.screen{position:relative;border-radius:10px;overflow:hidden}
+.frame{position:relative;aspect-ratio:16/10;container-type:inline-size;background:#faf8f3;color:#2a2722;font-size:1.4cqw;line-height:1.3;user-select:none}
+.scene{position:absolute;inset:0}
+.a{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
+.cursor{position:absolute;width:2.4cqw;height:2.4cqw;pointer-events:none;z-index:30;filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.35))}
+.ripple{position:absolute;width:4.5cqw;height:4.5cqw;margin:-2.25cqw 0 0 -2.25cqw;border-radius:50%;background:rgba(255,123,92,.35);border:.25cqw solid rgba(255,123,92,.9);z-index:29;pointer-events:none;opacity:0}
+.cap{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);max-width:88%;background:rgba(20,18,15,.86);color:#fff;font-weight:600;font-size:clamp(12px,2.25cqw,22px);line-height:1.3;padding:.6em 1em;border-radius:.6em;text-align:center;z-index:40}
+.cap:empty{opacity:0}
+.big{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,18,15,.28);z-index:50;border:0;width:100%}
+.big span{width:clamp(56px,10cqw,96px);height:clamp(56px,10cqw,96px);border-radius:50%;background:var(--coral);display:grid;place-items:center}
+.big svg{width:40%;height:40%;margin-left:8%}
+.endov{position:absolute;inset:0;z-index:50;background:rgba(20,18,15,.72);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:16px}
+.endov.show{display:flex}
+.endov b{font-family:var(--serif);font-size:clamp(18px,3cqw,30px)}
+.endov button{border:0;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px}
+.ctrl{display:flex;align-items:center;gap:8px;padding:8px 4px 2px;color:#eee}
+.ctrl button{background:transparent;border:0;color:#eee;min-width:40px;min-height:40px;border-radius:8px;display:grid;place-items:center}
+.ctrl input[type=range]{flex:1;accent-color:var(--coral);min-width:60px}
+.ctrl .tm{font-variant-numeric:tabular-nums;font-size:13px;opacity:.8}
+.ctrl .sp{font-size:13px;font-weight:700;width:44px}
+.player:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.player:fullscreen .screen{max-width:min(100%,160vh);margin:0 auto;width:100%}
+/* mock */
+
+.sb{background:#f0ece3;border-right:.1cqw solid #e2dccf;display:block}
+.sbi{justify-content:flex-start;padding:0 .9cqw;border-radius:.7cqw;color:#4a453d;font-size:1.3cqw;font-weight:500}
+.sbi.on{background:#e4dccb;color:#1f1d1a;font-weight:700}
+.sblogo{justify-content:flex-start;padding-left:.9cqw;font-weight:700;font-size:1.5cqw;gap:.5cqw}
+.sblogo i{font-style:normal;color:var(--coral);font-size:1.8cqw}
+.mprof{justify-content:flex-start;gap:.7cqw;padding-left:.7cqw;font-size:1.25cqw;font-weight:600}
+.mprof i{font-style:normal;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.1cqw}
+.hello{font-size:3cqw;font-weight:700}
+.hello i{font-style:normal;color:var(--coral);margin-right:.8cqw}
+.h2m{justify-content:flex-start;font-size:2.4cqw;font-weight:700}
+.btnp{background:#1f1d1a;color:#fff;border-radius:.8cqw;font-weight:700;font-size:1.2cqw}
+.pcard{display:block;text-align:left;padding:1.4cqw;background:#fff;border:.12cqw solid #e2dccf;border-radius:1.2cqw;font-size:1.15cqw;color:#6f675b}
+.pcard b{display:block;color:#1f1d1a;font-size:1.4cqw;margin-bottom:.4cqw}
+.pchips{justify-content:flex-start;gap:.7cqw}
+.pchips span{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:1.1cqw;padding:.35cqw .9cqw;border-radius:.7cqw}
+.empty{color:#9a9285;font-size:1.3cqw}
+.inbox{background:#fff;border:.12cqw solid #dcd5c6;border-radius:1.4cqw}
+.intext{justify-content:flex-start;text-align:left;font-size:1.3cqw;color:#a39b8d}
+.ov{background:rgba(30,25,18,.32)}
+.mbox{background:#fffdf8;border-radius:1.6cqw;box-shadow:0 2cqw 4cqw rgba(30,25,18,.28)}
+.mtitle{justify-content:flex-start;font-size:2.1cqw;font-weight:700}
+.mx{font-size:1.6cqw;color:#6f675b}
+.mlab{justify-content:flex-start;text-align:left;font-weight:600;font-size:1.25cqw}
+.mfield{justify-content:flex-start;align-items:flex-start;text-align:left;padding:.8cqw 1cqw;background:#fff;border:.12cqw solid #dcd5c6;border-radius:.8cqw;font-size:1.15cqw;overflow:hidden;line-height:1.35}
+.mfield.on{border-color:var(--accent);box-shadow:0 0 0 .3cqw rgba(108,76,241,.15)}
+.mfield .ph{color:#a39b8d}
+.caret{display:inline-block;width:.12cqw;height:1.5cqw;background:#2a2722;vertical-align:middle;margin-left:.1cqw;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.toast{background:#1f1d1a;color:#fff;border-radius:1cqw;font-weight:600;font-size:1.25cqw;z-index:20}
+
+/* app del reto dentro del video */
+.ra{background:#faf6f1;display:block}
+.rah{justify-content:flex-start;gap:1cqw;font-weight:800;font-size:2.3cqw}
+.rah i{font-style:normal;width:3.4cqw;height:3.4cqw;border-radius:.8cqw;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.4cqw}
+.rd{background:#fff;border:.15cqw solid #e6e0ea;border-radius:1cqw;font-weight:800;font-size:1.6cqw;flex-direction:column;line-height:1.1}
+.rd small{font-size:.9cqw;color:#8a8496;font-weight:700}
+.rd.on{border-color:var(--accent);background:var(--accent-soft)}
+.rd.ok::after{content:'✓';color:var(--ok);font-size:1.2cqw}
+.rt{justify-content:flex-start;font-weight:800;font-size:2.2cqw}
+.rp{display:block;text-align:left;background:#1c1a22;color:#f3eefc;border-radius:1.2cqw;padding:1.6cqw;font-size:1.25cqw;line-height:1.55;white-space:pre-wrap;overflow:hidden}
+.rp b{background:rgba(255,123,92,.25);color:#ffc2b2;border-radius:.4cqw;padding:0 .3cqw}
+.rcopy{background:var(--accent);color:#fff;border-radius:.9cqw;font-weight:700;font-size:1.3cqw}
+.rcopy.ok{background:var(--ok)}
+.rdone{background:#1c1a22;color:#fff;border-radius:.9cqw;font-weight:800;font-size:1.3cqw}
+.rdone.ok{background:var(--ok)}
+.bub{display:block;text-align:left;border-radius:1.2cqw;padding:1.2cqw 1.5cqw;font-size:1.2cqw;line-height:1.45;white-space:pre-wrap;overflow:hidden}
+.bub.me{background:#efe9dc;color:#2a2722}
+.bub.ai{background:transparent;color:#2a2722;padding-left:3.6cqw}
+.bub.ai::before{content:'✳';position:absolute;left:.6cqw;top:1cqw;color:var(--coral);font-size:1.8cqw}
+.intext.typed{color:#2a2722;white-space:pre-wrap;overflow:hidden;align-items:flex-start;padding-top:1cqw}
+.send{background:var(--coral);color:#fff;border-radius:50%;font-weight:800;font-size:1.6cqw}
+
+@media (max-width:900px){.day{grid-template-columns:1fr}.days{top:62px}}
+@media (max-width:560px){.hero{grid-template-columns:1fr}.ring{width:110px;height:110px}.top small{display:none}.days{gap:5px}.dbtn{padding:7px 2px;min-height:56px}.dbtn small{font-size:9.5px}.player{padding:5px}.ctrl{gap:2px}}
+
+/* ===== ia.logix skin: aesthetic + movimiento ===== */
+:root{
+  --bg:#faf6f1;--fg:#1c1a22;--card:rgba(255,255,255,.74);--border:rgba(28,26,34,.09);--muted:#6c6878;--soft:#f0ebf7;
+  --accent:#6c4cf1;--accent-fg:#fff;--accent-soft:#ece6ff;--coral:#ff7b5c;--coral-soft:#ffe8e0;--ok:#1fa37a;
+  --serif:'Bricolage Grotesque','Figtree',system-ui,sans-serif;
+  --grad:linear-gradient(120deg,#6c4cf1 0%,#b45cf0 45%,#ff7b5c 100%);
+  --sv:0;
+}
+html{background:var(--bg)}body{background:transparent!important}
+.steps{top:84px}
+body{overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.025em}
+.hero h1,.stephead h1,.final h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;padding-bottom:.06em}
+.eyebrow{color:var(--accent)}
+.logo{background:var(--grad);box-shadow:0 8px 20px -8px rgba(108,76,241,.6)}
+header.top{position:sticky;top:0;z-index:60;background:rgba(250,246,241,.62);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);margin:0 -16px;padding-left:16px;padding-right:16px;transition:padding .25s,box-shadow .25s}
+header.top.shrink{padding-top:9px;padding-bottom:9px;box-shadow:0 10px 30px -22px rgba(28,26,34,.5)}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -28px rgba(60,40,120,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px}
+.copy,.btn.pri,.cat.on,.vtab.on{background:var(--grad);border-color:transparent;color:#fff}
+.copy.ok,.btn.okd{background:var(--ok)}
+.copy,.btn,.cat,.vtab,.prof,.toggle,.star,.how,.sbtn{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
+.copy:hover,.btn:hover,.cat:hover,.vtab:hover,.prof:hover,.toggle:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(108,76,241,.55)}
+.copy:active,.btn:active,.cat:active,.vtab:active,.prof:active{transform:scale(.96)}
+.prof.on{background:var(--accent-soft);border-color:var(--accent)}
+.sbtn.on{background:rgba(255,255,255,.85);box-shadow:0 10px 26px -18px rgba(60,40,120,.45)}
+.sbtn.on .num{background:var(--grad)}
+.v{background:var(--accent-soft);color:var(--accent)}
+.pc .tag{background:var(--accent-soft);color:var(--accent)}
+.bar i,#progbar{background:var(--grad)}
+.player{background:linear-gradient(160deg,#211d2e,#15131c);border-radius:24px;box-shadow:0 30px 60px -30px rgba(60,40,120,.6)}
+.big span{background:var(--grad)}
+.tip{background:var(--coral-soft);border-color:#ffd2c4}
+.prompt{background:#1c1a22}
+/* fondo con manchas que se mueven al hacer scroll */
+.blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.blob.b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:#d9ccff}
+.blob.b2{width:40vmax;height:40vmax;right:-14vmax;top:18vh;background:#ffd3c4}
+.blob.b3{width:36vmax;height:36vmax;left:22vw;top:70vh;background:#c9f0e2}
+/* aparecer al hacer scroll */
+.rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* botones que se mueven con la velocidad del scroll */
+.copy,.cat,.vtab,.btn,.prof,.toggle{translate:0 calc(var(--sv) * 1px)}
+.sbtn .num,.pc .no{display:inline-grid;transition:rotate .4s;rotate:calc(var(--sv) * 1deg)}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .copy,.cat,.vtab,.btn,.prof,.toggle{translate:none}
+  .sbtn .num,.pc .no{rotate:none}
+  .blob{transform:none!important}
+}
+.dbtn{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s;translate:0 calc(var(--sv) * 1px)}
+.dbtn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(108,76,241,.55)}
+.dbtn.on .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dic{background:linear-gradient(135deg,#ece6ff,#ffe8e0)}
+.bigdone:not(.is){background:var(--grad)}
+.days{top:64px;background:rgba(250,246,241,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-left:-16px;margin-right:-16px;padding:8px 16px;border-radius:0 0 18px 18px}
+@media (prefers-reduced-motion:reduce){.dbtn{translate:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="logo">ia</div><div><b>ia.logix</b><small>Bono · Claude paso a paso</small></div></header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Bono 3</div>
+      <h1>Reto 7 días con Claude</h1>
+      <p>10 minutos por día. Cada día haces una sola cosa útil para tu trabajo y al final de la semana tienes a Claude trabajando contigo de verdad.</p>
+    </div>
+    <div class="ring" aria-label="Progreso del reto">
+      <svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6c4cf1"/><stop offset=".5" stop-color="#b45cf0"/><stop offset="1" stop-color="#ff7b5c"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(108,76,241,.12)" stroke-width="12"/>
+        <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)"/></svg>
+      <div class="lab"><div><b id="cnt">0/7</b><small>días hechos</small></div></div>
+    </div>
+  </section>
+
+  <section class="card sec" id="howsec">
+    <div class="howhead"><div><h2>¿Cómo se hace cada día?</h2><p style="margin:4px 0 0;color:var(--muted);font-size:14.5px">Mira en 17 segundos cómo copiar el pedido, usarlo en Claude y marcar el día.</p></div>
+      <button class="toggle" id="howtog">Ocultar video</button></div>
+    <div class="howbody" id="howbody"><div id="vid"></div></div>
+  </section>
+
+  <nav class="days" id="days" aria-label="Días del reto"></nav>
+  <section class="card sec" id="daycard"></section>
+
+  <section class="card sec final" id="final" style="display:none">
+    <div style="font-size:46px">🏆</div>
+    <h1>¡Completaste el reto!</h1>
+    <p>En 7 días aprendiste a presentarte, vender, responder, planificar, ordenarte, trabajar con archivos y armar tu propio asistente. Descarga tu resumen con todo lo que anotaste.</p>
+    <div class="acts"><button class="copy" id="dlall">⬇️ Descargar mi resumen</button><button class="btn" id="reset">Empezar de nuevo</button></div>
+  </section>
+  <p class="disc">Guía independiente. No está afiliada a Anthropic.</p>
+</div>
+
+<script>
+const DAYS=[
+{icon:'👋',title:'Preséntate a Claude',why:'Que te conozca una vez y no tengas que explicarte en cada chat.',min:10,
+ tasks:['Entra a claude.ai y abre un chat nuevo.','Pega el pedido, cambia los ___ y responde sus 5 preguntas.','Copia el párrafo final en Configuración → Perfil → Preferencias.'],
+ prompt:'Hola, Claude. Te cuento sobre mí para que me ayudes mejor: me llamo ___, me dedico a ___ y mis clientes son ___. Mi mayor desafío ahora es ___.\n\nHazme 5 preguntas para conocer mejor mi trabajo. Con mis respuestas, escribe un párrafo corto que resuma quién soy, qué hago y cómo me gusta que me respondas.',
+ tip:'En la app principal, el paso 5 te muestra en video dónde pegar tus preferencias.',
+ goal:'Claude ya sabe quién eres en todos tus chats.'},
+{icon:'✍️',title:'Tu primer texto de venta',why:'Un texto listo para publicar hoy, en tres largos distintos.',min:10,
+ tasks:['Elige tu producto o servicio más vendido.','Pega el pedido y completa los ___.','Pide un ajuste: «Hazla más corta», «más cálida» o «con emojis».'],
+ prompt:'Escribe la descripción de ___ para vender en ___ (Instagram, mi web o WhatsApp). Mi cliente ideal es ___.\n\nDame 3 versiones: una corta de 2 líneas, una media con 3 beneficios concretos y una larga que cuente una historia. Termina cada una con una invitación clara a comprar.',
+ tip:'Si una versión casi te gusta, no empieces de nuevo: dile qué cambiar. Claude recuerda todo lo que hablaron en ese chat.',
+ goal:'Tienes un texto de venta listo para publicar.'},
+{icon:'💬',title:'Responde mensajes en segundos',why:'Las preguntas de siempre, contestadas una sola vez y para siempre.',min:10,
+ tasks:['Anota las 5 preguntas que más te hacen tus clientes.','Pega el pedido con tus preguntas.','Guarda las respuestas en tus notas o en las respuestas rápidas de WhatsApp Business.'],
+ prompt:'Estas son las 5 preguntas que más me hacen mis clientes:\n1) ___\n2) ___\n3) ___\n4) ___\n5) ___\n\nEscribe una respuesta cálida y corta para cada una, lista para copiar y pegar en WhatsApp. Si te falta un dato para responder bien, pregúntamelo antes.',
+ tip:'Pídele también una versión para responder un mensaje de una clienta enojada. Es la que más cuesta escribir.',
+ goal:'Tienes 5 respuestas listas para usar.'},
+{icon:'🗓️',title:'Tu plan de contenido',why:'Una semana entera de publicaciones en una tabla que puedes descargar.',min:10,
+ tasks:['Pega el pedido con tu red social y tu tema.','Mira la tabla que aparece a la derecha (es un Artifact).','Cópiala o descárgala y elige la primera publicación.'],
+ prompt:'Crea un plan de contenido de 7 días para mi cuenta de ___ sobre ___. Hazlo como una tabla con estas columnas: día, tipo de publicación (reel, carrusel o historia), idea, texto de la publicación y llamado a la acción.\n\nMuéstralo como un Artifact para que pueda copiarlo o descargarlo.',
+ tip:'En la app principal, el paso 6 te muestra en video cómo copiar o descargar un Artifact.',
+ goal:'Tu semana de contenido ya está planificada.'},
+{icon:'🧭',title:'Ordena tu semana',why:'Sacarte la lista de pendientes de la cabeza y convertirla en un plan.',min:10,
+ tasks:['Escribe todos tus pendientes, sin orden, como te salgan.','Pega el pedido con tu lista y tus horas disponibles.','Elige las 3 tareas más importantes para mañana.'],
+ prompt:'Esta es mi lista de pendientes: ___.\n\nTengo ___ horas por día para trabajar. Ordena la lista por prioridad, agrupa las tareas parecidas y arma un plan de lunes a viernes. Marca cuáles puedo delegar o hacer más rápido con ayuda de la IA.',
+ tip:'Puedes escribir la lista tal cual te sale, con errores y desordenada. Claude se encarga de ordenarla.',
+ goal:'Tienes un plan de lunes a viernes.'},
+{icon:'📎',title:'Que lea tus archivos',why:'Claude puede leer un PDF, una foto o una captura y decirte cómo mejorarlo.',min:10,
+ tasks:['Toca el clip o el ＋ del chat y sube un archivo tuyo.','Pega el pedido y cambia el ___ por lo que subiste.','Aplica hoy una de las 3 mejoras que te proponga.'],
+ prompt:'Te subo ___ (mi lista de precios, mi menú, mi catálogo o una captura de mis publicaciones).\n\nLéelo y dime:\n1) qué está claro,\n2) qué puede confundir a un cliente y\n3) 3 mejoras concretas.\n\nDespués reescribe la parte que más lo necesite.',
+ tip:'No subas contraseñas, datos de tarjetas ni datos privados de tus clientes. El bono 4 te explica qué sí y qué no subirle a la IA.',
+ goal:'Uno de tus materiales ya está mejorado.'},
+{icon:'🤖',title:'Tu asistente para siempre',why:'Juntar todo lo de la semana en un Proyecto que ya conoce tu negocio.',min:15,
+ tasks:['Pega el pedido en el mismo chat del día 1, o en uno nuevo.','Responde sus preguntas y copia las instrucciones finales.','Crea un Proyecto, pega las instrucciones y sube 2 archivos.'],
+ prompt:'Ayúdame a escribir las instrucciones para un Proyecto de Claude que sea mi asistente de ___.\n\nIncluye: sobre mi negocio, cómo tiene que responder, qué hacer siempre y qué no hacer nunca. Antes de escribirlas, hazme las preguntas que necesites.',
+ tip:'¿Prefieres no escribir nada? El bono 2 tiene plantillas listas para 10 rubros.',
+ goal:'Tienes tu propio asistente armado.'}
+];
+const KEY='ialogix-reto7-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+let st=Object.assign({cur:0,done:{},tasks:{},notes:{},hideHow:false},load());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nDone=()=>DAYS.filter((d,i)=>st.done[i]).length;
+
+function renderRing(){
+  const n=nDone();document.getElementById('cnt').textContent=n+'/7';
+  document.getElementById('arc').style.strokeDashoffset=326.7*(1-n/7);
+  document.getElementById('final').style.display=n===7?'':'none';
+}
+function renderDays(){
+  document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<button class="dbtn${st.cur===i?' on':''}${st.done[i]?' done':''}" data-i="${i}" aria-pressed="${st.cur===i}" aria-label="Día ${i+1}: ${esc(d.title)}${st.done[i]?', hecho':''}"><small>Día</small><span class="n">${i+1}</span></button>`).join('');
+  document.querySelectorAll('.dbtn').forEach(b=>b.onclick=()=>{st.cur=+b.dataset.i;save();renderDays();renderDay();document.getElementById('days').scrollIntoView({behavior:'smooth',block:'start'})});
+}
+function renderDay(){
+  const i=st.cur,d=DAYS[i],tk=st.tasks[i]||[],done=!!st.done[i];
+  const el=document.getElementById('daycard');
+  el.innerHTML=`<div class="day"><div>
+    <div class="dhead"><div class="dic">${d.icon}</div><div><div class="eyebrow">Día ${i+1} de 7</div><h2>${esc(d.title)}</h2><p>${esc(d.why)}</p><div class="meta"><span>⏱ ${d.min} minutos</span></div></div></div>
+    <h3>Tu pedido de hoy</h3>
+    <div class="prompt">${esc(d.prompt).replace(/___/g,'<span class="gap">___</span>')}</div>
+    <div class="acts"><button class="copy" id="cp">Copiar pedido</button><button class="how" id="howbtn">▶ ¿Cómo lo uso?</button></div>
+    <div class="tip">💡 ${esc(d.tip)}</div>
+  </div><div>
+    <h3 style="margin-top:4px">Pasos de hoy</h3>
+    <ul class="tasks">${d.tasks.map((t,j)=>`<li><label class="${tk.includes(j)?'done':''}"><input type="checkbox" data-j="${j}" ${tk.includes(j)?'checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul>
+    <div class="goal">🎯 <b>Lo lograste si:</b> ${esc(d.goal)}</div>
+    <h3>¿Qué te llevas de hoy?</h3>
+    <textarea class="note" id="note" placeholder="Anota lo que te sirvió, una idea o el texto que más te gustó. Se guarda solo.">${esc(st.notes[i]||'')}</textarea>
+    <div class="donebar"><button class="bigdone${done?' is':''}" id="dn">${done?'✓ Día hecho':'Marcar día como hecho'}</button><span class="saved" id="sv"></span></div>
+  </div></div>`;
+  el.querySelectorAll('.tasks input').forEach(c=>c.onchange=()=>{const j=+c.dataset.j;let a=st.tasks[i]||[];a=c.checked?a.concat(j):a.filter(x=>x!==j);st.tasks[i]=a;save();c.closest('label').classList.toggle('done',c.checked)});
+  let tmr;document.getElementById('note').oninput=e=>{st.notes[i]=e.target.value;save();clearTimeout(tmr);const sv=document.getElementById('sv');sv.textContent='Guardado ✓';tmr=setTimeout(()=>sv.textContent='',1400)};
+  document.getElementById('cp').onclick=e=>copyText(d.prompt,e.currentTarget,'Copiar pedido');
+  document.getElementById('howbtn').onclick=()=>showVideo(true);
+  document.getElementById('dn').onclick=()=>{
+    if(st.done[i]){delete st.done[i]}else{st.done[i]=true;st.tasks[i]=d.tasks.map((_,j)=>j);confetti()}
+    save();renderDays();renderDay();renderRing();
+    if(st.done[i]){const nx=DAYS.findIndex((_,k)=>!st.done[k]);const sv=document.getElementById('sv');sv.textContent=nx<0?'¡Terminaste el reto! 🏆':`¡Bien! Mañana sigue el día ${nx+1}.`;if(nx<0)setTimeout(()=>document.getElementById('final').scrollIntoView({behavior:'smooth',block:'center'}),700)}
+  };
+}
+async function copyText(t,b,lbl){
+  try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+  b.textContent='¡Copiado!';b.classList.add('ok');setTimeout(()=>{b.textContent=lbl;b.classList.remove('ok')},1600);
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=document.createElement('div');box.className='confetti';const cols=['#6c4cf1','#b45cf0','#ff7b5c','#1fa37a','#ffd166'];
+  for(let k=0;k<70;k++){const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=cols[k%5];p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*720-360)+'deg');p.style.animationDuration=(1.6+Math.random()*1.4)+'s';p.style.animationDelay=(Math.random()*.3)+'s';box.appendChild(p)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3500);
+}
+document.getElementById('dlall').onclick=()=>{
+  const txt=['MI RETO 7 DÍAS CON CLAUDE · ia.logix',''].concat(DAYS.flatMap((d,i)=>[`DÍA ${i+1}: ${d.title.toUpperCase()}`,st.done[i]?'Hecho ✓':'Pendiente','Pedido:',d.prompt,'',"Lo que me llevo:",(st.notes[i]||'(sin notas)'),'','—————',''])).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='mi-reto-7-dias.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+};
+document.getElementById('reset').onclick=()=>{if(!confirm('¿Borrar tu avance y tus notas para empezar de nuevo?'))return;st={cur:0,done:{},tasks:{},notes:{},hideHow:st.hideHow};save();renderDays();renderDay();renderRing();scrollTo({top:0,behavior:'smooth'})};
+
+/* ================= VIDEO ================= */
+const P2='Escribe la descripción de ___ para vender en Instagram. Mi cliente ideal es ___.';
+const VIDEO={dur:17,init:{screen:'ra',day:0,copied:false,done:false,inp:'',sent:false,reply:''},
+ cap:[[0,'Abre el día del reto que te toca'],[2.2,'Toca Copiar pedido'],[4.3,'En Claude, pega el pedido'],[6.2,'Cambia los ___ por tus datos'],[9.1,'Envíalo y lee la respuesta'],[12.6,'Vuelve y marca el día como hecho'],[14.6,'¡Listo! Mañana, el día siguiente']],
+ ev:[{t:1,click:[22.6,24]},{t:1.15,set:{day:1}},
+     {t:2.6,click:[22,88]},{t:2.7,set:{copied:true}},{t:2.8,toast:'Copiado ✓'},
+     {t:4.2,set:{screen:'chat'}},{t:4.8,click:[55,85]},{t:5.1,set:{inp:P2}},
+     {t:6.4,click:[48,83]},{t:6.6,typ:{base:'Escribe la descripción de ',text:'mis velas de soja',rest:' para vender en Instagram. Mi cliente ideal es ___.'},dur:.9},
+     {t:7.6,typ:{base:'Escribe la descripción de mis velas de soja para vender en Instagram. Mi cliente ideal es ',text:'mujeres de 25 a 45 años',rest:'.'},dur:1},
+     {t:9.1,click:[91,85]},{t:9.25,set:{sent:true}},
+     {t:9.6,rep:'1) Corta: Velas de soja que huelen a calma. Pide la tuya hoy ✨\n\n2) Media: Encenderla es regalarte un momento: cera de soja natural, 40 horas de duración y aromas suaves…',dur:2.4},
+     {t:12.4,set:{screen:'ra',copied:false}},{t:13.4,click:[80,88]},{t:13.55,set:{done:true}},{t:13.6,toast:'¡Día 2 hecho! 🎉'}]};
+
+function stateAt(v,t){
+  const s=Object.assign({toast:null},structuredClone(v.init));
+  for(const e of v.ev){
+    if(e.t>t)break;const k=e.dur?clamp((t-e.t)/e.dur):1;
+    if(e.set)for(const key in e.set)s[key]=structuredClone(e.set[key]);
+    if(e.typ)s.inp=e.typ.base+e.typ.text.slice(0,Math.round(k*e.typ.text.length))+e.typ.rest;
+    if(e.rep)s.reply=e.rep.slice(0,Math.round(k*e.rep.length));
+    if(e.toast)s.toast=(t-e.t<2.3)?e.toast:null;
+  }
+  if(s.sent){s.msg=s.inp;s.inp=''}
+  return s;
+}
+const gapHL=x=>esc(x).replace(/___/g,'<b>___</b>');
+function renderScene(s){
+  if(s.screen==='ra'){
+    let h=B(0,0,100,100,'ra');
+    h+=B(5,4,60,8,'rah','<i>ia</i>Reto 7 días con Claude');
+    for(let i=0;i<7;i++)h+=C(9.2+i*13.4,24,11,10,'rd'+(s.day===i?' on':'')+(i===0||(i===1&&s.done)?' ok':''),`<small>DÍA</small>${i+1}`);
+    h+=B(5,33,90,7,'rt',s.day===1?'✍️ Tu primer texto de venta':'👋 Preséntate a Claude');
+    h+=B(5,42,90,36,'rp',s.day===1?gapHL('Escribe la descripción de ___ para vender en ___ (Instagram, mi web o WhatsApp). Mi cliente ideal es ___.\n\nDame 3 versiones: una corta de 2 líneas, una media con 3 beneficios concretos y una larga que cuente una historia.'):gapHL('Hola, Claude. Te cuento sobre mí para que me ayudes mejor: me llamo ___, me dedico a ___ y mis clientes son ___.'));
+    h+=C(22,88,22,7,'rcopy'+(s.copied?' ok':''),s.copied?'¡Copiado!':'Copiar pedido');
+    h+=C(80,88,26,7,'rdone'+(s.done?' ok':''),s.done?'✓ Día hecho':'Marcar día como hecho');
+    if(s.toast)h+=C(50,6,26,6,'toast',esc(s.toast));
+    return h;
+  }
+  let h=B(0,0,20,100,'sb')+B(1.5,1.2,17,5,'sblogo','<i>✳</i>Claude');
+  [['＋  Nuevo chat',9],['Buscar',15],['Proyectos',21],['Artifacts',27]].forEach(([l,y],j)=>h+=C(10,y,17,5,'sbi'+(j===0?' on':''),l));
+  h+=C(10,93,17,6,'mprof','<i>M</i>María');
+  if(!s.sent)h+=C(60,40,64,9,'hello','<i>✳</i>¿En qué te ayudo hoy?');
+  else{h+=B(40,6,54,14,'bub me',gapHL(s.msg));h+=B(26,24,68,46,'bub ai',esc(s.reply));}
+  h+=B(26,76,68,18,'inbox');
+  h+=B(28,78,58,14,'intext'+(s.inp?' typed':''),s.inp?gapHL(s.inp):'Escribe un mensaje…');
+  h+=C(91,85,4.2,6.6,'send','↑');
+  if(s.toast)h+=C(60,6,30,6,'toast',esc(s.toast));
+  return h;
+}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function cursorAt(v,t){
+  const kp=[{t:0,x:62,y:55}].concat(v.ev.filter(e=>e.click).map(e=>({t:e.t,x:e.click[0],y:e.click[1]})));
+  let i=0;while(i+1<kp.length&&kp[i+1].t<=t)i++;const a=kp[i],b=kp[i+1];if(!b)return a;
+  const s0=Math.max(a.t+.2,b.t-.8);if(t<=s0)return a;const k=ease(clamp((t-s0)/(b.t-s0)));return{x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k};
+}
+function rippleAt(v,t){for(const e of v.ev)if(e.click&&t>=e.t&&t-e.t<.5)return{x:e.click[0],y:e.click[1],k:(t-e.t)/.5};return null}
+function capAt(v,t){let c='';for(const [ct,tx] of v.cap)if(ct<=t)c=tx;return c}
+const C=(x,y,w,h,cls,inner='',stl='')=>`<div class="a ${cls}" style="left:${x-w/2}%;top:${y-h/2}%;width:${w}%;height:${h}%;${stl}">${inner}</div>`;
+const B=(l,t,w,h,cls,inner='',stl='')=>`<div class="a ${cls}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;${stl}">${inner}</div>`;
+const CARET='<span class="caret"></span>';
+let PL=null;
+function mountPlayer(root,v,autoplay){
+  root.innerHTML=`<div class="player" id="pl"><div class="screen"><div class="frame" id="fr">
+    <div class="scene" id="sc"></div><div class="ripple" id="rp"></div>
+    <svg class="cursor" id="cu" viewBox="0 0 24 24"><path d="M4 2l15 11.2-6.6.8 3.9 7.4-3 1.6-3.9-7.5L4 20z" fill="#1f1d1a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div class="cap" id="cp"></div>
+    <button class="big" id="bg" aria-label="Reproducir"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button>
+    <div class="endov" id="eo"><b>¡Listo!</b><button id="rw">↺ Ver de nuevo</button></div>
+  </div></div>
+  <div class="ctrl"><button id="pp" aria-label="Reproducir o pausar"></button>
+    <input type="range" id="sk" min="0" max="${v.dur}" step="0.05" value="0" aria-label="Avance del video">
+    <span class="tm" id="tm"></span><button class="sp" id="spd" aria-label="Velocidad">1×</button>
+    <button id="fs" aria-label="Pantalla completa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>`;
+  const $=id=>root.querySelector('#'+id);const S={t:0,playing:false,rate:1,last:0,sig:'',raf:0};
+  const IP='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#eee"/></svg>',IZ='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#eee"/></svg>';
+  const fmt=x=>`0:${String(Math.floor(x)).padStart(2,'0')}`;
+  function draw(){const s=stateAt(v,S.t),sig=JSON.stringify(s);if(sig!==S.sig){$('sc').innerHTML=renderScene(s);S.sig=sig}
+    const c=cursorAt(v,S.t);$('cu').style.left=c.x+'%';$('cu').style.top=c.y+'%';
+    const r=rippleAt(v,S.t),rp=$('rp');if(r){rp.style.left=r.x+'%';rp.style.top=r.y+'%';rp.style.opacity=1-r.k;rp.style.transform=`scale(${.4+r.k*.9})`}else rp.style.opacity=0;
+    const cap=capAt(v,S.t);if($('cp').textContent!==cap)$('cp').textContent=cap;
+    $('sk').value=S.t;$('tm').textContent=`${fmt(S.t)} / ${fmt(v.dur)}`;$('pp').innerHTML=S.playing?IZ:IP;
+    $('bg').style.display=(!S.playing&&S.t<v.dur-.05)?'grid':'none';$('eo').classList.toggle('show',S.t>=v.dur-.01);}
+  function loop(ts){if(!S.playing)return;if(S.last)S.t+=(ts-S.last)/1000*S.rate;S.last=ts;if(S.t>=v.dur){S.t=v.dur;S.playing=false;draw();return}draw();S.raf=requestAnimationFrame(loop)}
+  function play(){if(S.t>=v.dur)S.t=0;S.playing=true;S.last=0;cancelAnimationFrame(S.raf);S.raf=requestAnimationFrame(loop);draw()}
+  function pause(){S.playing=false;cancelAnimationFrame(S.raf);draw()}
+  $('bg').onclick=play;$('pp').onclick=()=>S.playing?pause():play();
+  $('fr').addEventListener('click',e=>{if(e.target.closest('button'))return;S.playing?pause():(S.t<v.dur&&play())});
+  $('sk').oninput=e=>{S.t=+e.target.value;draw()};
+  $('spd').onclick=()=>{S.rate=S.rate===1?1.5:S.rate===1.5?.75:1;$('spd').textContent=(S.rate===.75?'0,75':S.rate===1.5?'1,5':'1')+'×'};
+  $('fs').onclick=()=>{const p=$('pl');try{document.fullscreenElement?document.exitFullscreen():(p.requestFullscreen||p.webkitRequestFullscreen).call(p)}catch(e){}};
+  $('rw').onclick=()=>{S.t=0;play()};
+  draw();if(autoplay)play();return{destroy(){S.playing=false;cancelAnimationFrame(S.raf)}};
+}
+
+function applyHow(){document.getElementById('howbody').style.display=st.hideHow?'none':'';document.getElementById('howtog').textContent=st.hideHow?'Ver video':'Ocultar video'}
+function showVideo(play){if(st.hideHow){st.hideHow=false;save();applyHow()}if(PL)PL.destroy();PL=mountPlayer(document.getElementById('vid'),VIDEO,play);if(play)document.getElementById('howsec').scrollIntoView({behavior:'smooth',block:'start'})}
+document.getElementById('howtog').onclick=()=>{st.hideHow=!st.hideHow;save();applyHow();if(!st.hideHow)showVideo(false);else if(PL)PL.destroy()};
+
+renderRing();renderDays();renderDay();applyHow();if(!st.hideHow)PL=mountPlayer(document.getElementById('vid'),VIDEO,false);
+</script>
+
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<script>
+(function(){
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SEL='.dbtn,.tasks li,.card,.pc,.sbtn,.player,.hero,.stephead,.prof,.cat';
+  let io=null;
+  if(!reduce&&'IntersectionObserver' in window){
+    io=new IntersectionObserver(es=>{let d=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(d++*60)+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+  }
+  function tag(root){
+    if(!io)return;
+    (root.querySelectorAll?root:document).querySelectorAll(SEL).forEach(el=>{
+      if(el.closest('.frame')||el.dataset.rv)return;
+      el.dataset.rv=1;el.classList.add('rv');io.observe(el);
+    });
+  }
+  tag(document);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.closest('.frame'))tag(n.parentNode||n)}))).observe(document.body,{childList:true,subtree:true});
+  const hdr=document.querySelector('header.top'),b=document.querySelectorAll('.blob'),root=document.documentElement;
+  let lastY=scrollY,v=0,raf=0;
+  function tick(){
+    const y=scrollY,dy=y-lastY;lastY=y;
+    v=v*.86+(-dy*.35)*.14; if(Math.abs(v)<.02)v=0;
+    const c=Math.max(-9,Math.min(9,v));
+    if(!reduce){root.style.setProperty('--sv',c.toFixed(2));
+      b[0]&&(b[0].style.transform=`translate3d(0,${y*.18}px,0)`);
+      b[1]&&(b[1].style.transform=`translate3d(0,${-y*.12}px,0) rotate(${y*.02}deg)`);
+      b[2]&&(b[2].style.transform=`translate3d(${y*.05}px,${-y*.22}px,0)`);}
+    hdr&&hdr.classList.toggle('shrink',y>20);
+    raf=(v!==0||Math.abs(dy)>0)?requestAnimationFrame(tick):0;
+  }
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+})();
+</script>
+</body>
+</html>
